@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "source": {
+    "kind": "repository",
+    "url": "https://raw.githubusercontent.com/losquenocuentan567/losquenocuentan567.github.io/656f42367ababe1b35cb579bb8b613811ec8e041/videos-data.js",
+    "commit": "656f42367ababe1b35cb579bb8b613811ec8e041",
+    "sha256": "edeace91bacf623f051013f3472e028be3601ba1b1c5a4944baf786e9e683ce6"
+  },
+  "summary": {
+    "collections": [
+      {
+        "name": "Salsa en Parejas Básico",
+        "records": 33
+      },
+      {
+        "name": "Salsa en Parejas Intermedio",
+        "records": 44
+      },
+      {
+        "name": "Pasos Libres de Salsa y más",
+        "records": 137
+      },
+      {
+        "name": "Party Pack - ¡No te sientes!",
+        "records": 3
+      },
+      {
+        "name": "Bachata en Parejas Básico",
+        "records": 29
+      },
+      {
+        "name": "Salsa en Parejas Avanzado",
+        "records": 22
+      },
+      {
+        "name": "Bachata en Parejas Inter.",
+        "records": 21
+      }
+    ],
+    "total_collections": 7,
+    "total_records": 289,
+    "records_with_valid_youtube_id": 284,
+    "unique_youtube_ids": 282,
+    "duplicate_records": 2,
+    "pending_records": 5,
+    "descriptions_identical_to_title": 289,
+    "access_checked": false,
+    "transcriptions_obtained": 0
+  },
+  "limitations": [
+    "Los metadatos no demuestran qué se explica en cada clase.",
+    "No se verificó acceso, subtítulos ni permiso de redistribución de los videos.",
+    "El catálogo se mantiene separado del corpus de transcripciones.",
+    "Baile y nivel se conservan en los nombres originales; todavía no se normalizan."
+  ]
+}

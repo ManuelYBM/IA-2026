@@ -1,0 +1,16 @@
+{
+  "selection_basis": "Selección por títulos y colecciones del catálogo, sin afirmar que el contenido ya fue revisado.",
+  "limitations": "No hay una clase etiquetada explícitamente como musicalidad o conexión en los títulos revisados. On2 no se considera evidencia de una explicación de musicalidad.",
+  "videos": [
+    {"youtube_id": "gfvrqz3RnkE", "reason": "Salsa en pareja básica: básico, laterales y cumbia."},
+    {"youtube_id": "qrNYnfDtwDo", "reason": "Fundamentos de salsa: básico, laterales y media vuelta."},
+    {"youtube_id": "pd0he6KVoy4", "reason": "Salsa en pareja intermedia: cross body lead y vueltas sencillas."},
+    {"youtube_id": "jJ7fkqGKGBM", "reason": "Salsa avanzada: pasos y combinaciones."},
+    {"youtube_id": "z-WvnBDCLF0", "reason": "Pasos libres de salsa, nivel intermedio."},
+    {"youtube_id": "SdYwOasY_xs", "reason": "Pasos libres de salsa On2."},
+    {"youtube_id": "w3aW1csfFqs", "reason": "Fundamentos de bachata: paso básico."},
+    {"youtube_id": "bnixOUG1cOQ", "reason": "Fundamentos de bachata: vueltas por delante."},
+    {"youtube_id": "xL5HcDCHYww", "reason": "Bachata intermedia: headroll simultáneo."},
+    {"youtube_id": "MnK74rUNwQc", "reason": "Proyecto coreográfico de chachachá y salsa."}
+  ]
+}

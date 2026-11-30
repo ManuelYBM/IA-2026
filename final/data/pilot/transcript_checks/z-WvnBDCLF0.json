@@ -1,0 +1,21 @@
+{
+  "youtube_id": "z-WvnBDCLF0",
+  "catalog_title": "Salsa Pasos Libres: Intermedio - 01",
+  "collections": [
+    "Pasos Libres de Salsa y más"
+  ],
+  "url": "https://www.youtube.com/watch?v=z-WvnBDCLF0",
+  "attempted_at_utc": "2026-11-30T20:02:34.272353+00:00",
+  "method": "youtube-transcript-api",
+  "review_status": "pending",
+  "redistribution_status": "not_verified",
+  "status": "downloaded",
+  "language_code": "es",
+  "is_generated": true,
+  "segments": 124,
+  "word_occurrences": 1032,
+  "raw_path": "data/raw/transcripts/z-WvnBDCLF0.json",
+  "raw_sha256": "da1c9f8987b6743681786e35ef45fafb277816ca3c324177395fca3b09856523",
+  "normalized_path": "data/transcripts/z-WvnBDCLF0.jsonl",
+  "normalized_sha256": "a3ff5f465c4cd070cd5b754b0a31dbf780729c9ea07ce823076eeaa05cf87381"
+}

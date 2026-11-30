@@ -1,0 +1,229 @@
+{
+  "summary": {
+    "selected": 10,
+    "attempted_or_cached": 10,
+    "statuses": {
+      "downloaded": 10
+    },
+    "segments": 1782,
+    "word_occurrences": 11847,
+    "reviewed_against_audio": 0
+  },
+  "limitations": [
+    "Texto automático pendiente de cotejo con audio; no validado por instructores.",
+    "Se conservan solapes y repeticiones originales; el conteo de palabras incluye estas repeticiones.",
+    "No se deducen movimientos visuales a partir de los subtítulos."
+  ],
+  "results": [
+    {
+      "youtube_id": "gfvrqz3RnkE",
+      "catalog_title": "Salsa en Parejas Básico - 01 : Básico, laterales y cumbia",
+      "collections": [
+        "Salsa en Parejas Básico"
+      ],
+      "url": "https://www.youtube.com/watch?v=gfvrqz3RnkE",
+      "attempted_at_utc": "2026-11-30T20:02:30.631972+00:00",
+      "method": "youtube-transcript-api",
+      "review_status": "pending",
+      "redistribution_status": "not_verified",
+      "status": "downloaded",
+      "language_code": "es",
+      "is_generated": true,
+      "segments": 91,
+      "word_occurrences": 580,
+      "raw_path": "data/raw/transcripts/gfvrqz3RnkE.json",
+      "raw_sha256": "69a4f539b6265803272802de6c297dd0cfb315934125d285c265fe34f8299c62",
+      "normalized_path": "data/transcripts/gfvrqz3RnkE.jsonl",
+      "normalized_sha256": "31e89e0dd0392b12d28c1f4831744c1f2013deed3f8e68329b5b1a91717c8b16"
+    },
+    {
+      "youtube_id": "qrNYnfDtwDo",
+      "catalog_title": "5 Fundamentos de Salsa: 01 - Básico, laterales y media vuelta",
+      "collections": [
+        "Salsa en Parejas Básico"
+      ],
+      "url": "https://www.youtube.com/watch?v=qrNYnfDtwDo",
+      "attempted_at_utc": "2026-11-30T20:02:31.607668+00:00",
+      "method": "youtube-transcript-api",
+      "review_status": "pending",
+      "redistribution_status": "not_verified",
+      "status": "downloaded",
+      "language_code": "es",
+      "is_generated": true,
+      "segments": 243,
+      "word_occurrences": 1621,
+      "raw_path": "data/raw/transcripts/qrNYnfDtwDo.json",
+      "raw_sha256": "049a626a17d9dbdad06ed32d455417eae1fcf00bb211774f92746c2504369968",
+      "normalized_path": "data/transcripts/qrNYnfDtwDo.jsonl",
+      "normalized_sha256": "21b8911ac2e2b1533f799fa0cd1d31889c784377c97d31176e31fb3e553db4bd"
+    },
+    {
+      "youtube_id": "pd0he6KVoy4",
+      "catalog_title": "Salsa parejas nivel 2 : Cross body lead y vueltas sencillas",
+      "collections": [
+        "Salsa en Parejas Intermedio"
+      ],
+      "url": "https://www.youtube.com/watch?v=pd0he6KVoy4",
+      "attempted_at_utc": "2026-11-30T20:02:32.523879+00:00",
+      "method": "youtube-transcript-api",
+      "review_status": "pending",
+      "redistribution_status": "not_verified",
+      "status": "downloaded",
+      "language_code": "es",
+      "is_generated": true,
+      "segments": 92,
+      "word_occurrences": 591,
+      "raw_path": "data/raw/transcripts/pd0he6KVoy4.json",
+      "raw_sha256": "d65e2b08f71cdb899e27a9d3b5aa2ada2641bc2be800663c3d18e74e7bf963da",
+      "normalized_path": "data/transcripts/pd0he6KVoy4.jsonl",
+      "normalized_sha256": "06205ba85b9c3aaee1d8c841934a255e800bde3a28bc8fa7d7071c0408430845"
+    },
+    {
+      "youtube_id": "jJ7fkqGKGBM",
+      "catalog_title": "Salsa avanzados: Pasos de Oliver Pineda y combos",
+      "collections": [
+        "Salsa en Parejas Avanzado"
+      ],
+      "url": "https://www.youtube.com/watch?v=jJ7fkqGKGBM",
+      "attempted_at_utc": "2026-11-30T20:02:33.359735+00:00",
+      "method": "youtube-transcript-api",
+      "review_status": "pending",
+      "redistribution_status": "not_verified",
+      "status": "downloaded",
+      "language_code": "es",
+      "is_generated": true,
+      "segments": 36,
+      "word_occurrences": 244,
+      "raw_path": "data/raw/transcripts/jJ7fkqGKGBM.json",
+      "raw_sha256": "d0f1a1e454ddfdc9123ac67fa2354feac514003d121e6be241d9478d78e82805",
+      "normalized_path": "data/transcripts/jJ7fkqGKGBM.jsonl",
+      "normalized_sha256": "98c653aa950df5eb266f01609bd1daff81bb2df11219b6c7a11df06c3942623d"
+    },
+    {
+      "youtube_id": "z-WvnBDCLF0",
+      "catalog_title": "Salsa Pasos Libres: Intermedio - 01",
+      "collections": [
+        "Pasos Libres de Salsa y más"
+      ],
+      "url": "https://www.youtube.com/watch?v=z-WvnBDCLF0",
+      "attempted_at_utc": "2026-11-30T20:02:34.272353+00:00",
+      "method": "youtube-transcript-api",
+      "review_status": "pending",
+      "redistribution_status": "not_verified",
+      "status": "downloaded",
+      "language_code": "es",
+      "is_generated": true,
+      "segments": 124,
+      "word_occurrences": 1032,
+      "raw_path": "data/raw/transcripts/z-WvnBDCLF0.json",
+      "raw_sha256": "da1c9f8987b6743681786e35ef45fafb277816ca3c324177395fca3b09856523",
+      "normalized_path": "data/transcripts/z-WvnBDCLF0.jsonl",
+      "normalized_sha256": "a3ff5f465c4cd070cd5b754b0a31dbf780729c9ea07ce823076eeaa05cf87381"
+    },
+    {
+      "youtube_id": "SdYwOasY_xs",
+      "catalog_title": "Salsa Pasos Libres: On2 - 01",
+      "collections": [
+        "Pasos Libres de Salsa y más"
+      ],
+      "url": "https://www.youtube.com/watch?v=SdYwOasY_xs",
+      "attempted_at_utc": "2026-11-30T20:02:35.053611+00:00",
+      "method": "youtube-transcript-api",
+      "review_status": "pending",
+      "redistribution_status": "not_verified",
+      "status": "downloaded",
+      "language_code": "es",
+      "is_generated": true,
+      "segments": 167,
+      "word_occurrences": 1218,
+      "raw_path": "data/raw/transcripts/SdYwOasY_xs.json",
+      "raw_sha256": "a3b4bee9e4a2cba10a7fa9dea7afb6fde9f42558bed12d163d09282c3cd27005",
+      "normalized_path": "data/transcripts/SdYwOasY_xs.jsonl",
+      "normalized_sha256": "e62a9bad69929d2e9a4cb2178d2aceeb48669ff4bef08bc85cb486544d46e745"
+    },
+    {
+      "youtube_id": "w3aW1csfFqs",
+      "catalog_title": "5 Fundamentos de Bachata: 01 - Paso Básico",
+      "collections": [
+        "Bachata en Parejas Básico"
+      ],
+      "url": "https://www.youtube.com/watch?v=w3aW1csfFqs",
+      "attempted_at_utc": "2026-11-30T20:02:35.972563+00:00",
+      "method": "youtube-transcript-api",
+      "review_status": "pending",
+      "redistribution_status": "not_verified",
+      "status": "downloaded",
+      "language_code": "es",
+      "is_generated": true,
+      "segments": 318,
+      "word_occurrences": 2003,
+      "raw_path": "data/raw/transcripts/w3aW1csfFqs.json",
+      "raw_sha256": "4859a449f68b8a06f59f825beadb245eb875bef273e6288dc8bd9d14f00a5304",
+      "normalized_path": "data/transcripts/w3aW1csfFqs.jsonl",
+      "normalized_sha256": "8b1aba462a57ddf4e348bb11ae8802e2c8fadd84ccf0b806a9385900c9e20d36"
+    },
+    {
+      "youtube_id": "bnixOUG1cOQ",
+      "catalog_title": "5 Fundamentos de Bachata: 04 - Vueltas por delante",
+      "collections": [
+        "Bachata en Parejas Básico"
+      ],
+      "url": "https://www.youtube.com/watch?v=bnixOUG1cOQ",
+      "attempted_at_utc": "2026-11-30T20:02:36.989930+00:00",
+      "method": "youtube-transcript-api",
+      "review_status": "pending",
+      "redistribution_status": "not_verified",
+      "status": "downloaded",
+      "language_code": "es",
+      "is_generated": true,
+      "segments": 368,
+      "word_occurrences": 2040,
+      "raw_path": "data/raw/transcripts/bnixOUG1cOQ.json",
+      "raw_sha256": "82e353790c4e3542ab92d841ca844fcec69c4c38235b72683400f23a1567f91a",
+      "normalized_path": "data/transcripts/bnixOUG1cOQ.jsonl",
+      "normalized_sha256": "70d84594e2095a4835978183a17b717a1ded10389897d23f5894753adf411949"
+    },
+    {
+      "youtube_id": "xL5HcDCHYww",
+      "catalog_title": "Bachata en Parejas Intermedio : Headroll simultáneo",
+      "collections": [
+        "Bachata en Parejas Inter."
+      ],
+      "url": "https://www.youtube.com/watch?v=xL5HcDCHYww",
+      "attempted_at_utc": "2026-11-30T20:02:37.909555+00:00",
+      "method": "youtube-transcript-api",
+      "review_status": "pending",
+      "redistribution_status": "not_verified",
+      "status": "downloaded",
+      "language_code": "es",
+      "is_generated": true,
+      "segments": 106,
+      "word_occurrences": 755,
+      "raw_path": "data/raw/transcripts/xL5HcDCHYww.json",
+      "raw_sha256": "63b68f89dcb093f40fdbbd285126bbf2f60c2e2a14d06ad1510cb0e68fe06cb6",
+      "normalized_path": "data/transcripts/xL5HcDCHYww.jsonl",
+      "normalized_sha256": "3099dc2c7c54b599fc990a18959de8ce1776e7958754da40db3d341507be26ef"
+    },
+    {
+      "youtube_id": "MnK74rUNwQc",
+      "catalog_title": "Proyecto Indestructible: Coreografía de Chachachá y Salsa- 01",
+      "collections": [
+        "Pasos Libres de Salsa y más"
+      ],
+      "url": "https://www.youtube.com/watch?v=MnK74rUNwQc",
+      "attempted_at_utc": "2026-11-30T20:02:38.640848+00:00",
+      "method": "youtube-transcript-api",
+      "review_status": "pending",
+      "redistribution_status": "not_verified",
+      "status": "downloaded",
+      "language_code": "es",
+      "is_generated": true,
+      "segments": 237,
+      "word_occurrences": 1763,
+      "raw_path": "data/raw/transcripts/MnK74rUNwQc.json",
+      "raw_sha256": "4f361e9e1f6daa0cb03cf849149ab6f96c2e33d4b3782e0f25c571e950db4127",
+      "normalized_path": "data/transcripts/MnK74rUNwQc.jsonl",
+      "normalized_sha256": "fb84e14ca1d6f94c40cd6b667d271765d666a5f7ece6d168dd4034ef0ea0f2c8"
+    }
+  ]
+}

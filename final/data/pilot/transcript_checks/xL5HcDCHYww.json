@@ -1,0 +1,21 @@
+{
+  "youtube_id": "xL5HcDCHYww",
+  "catalog_title": "Bachata en Parejas Intermedio : Headroll simultáneo",
+  "collections": [
+    "Bachata en Parejas Inter."
+  ],
+  "url": "https://www.youtube.com/watch?v=xL5HcDCHYww",
+  "attempted_at_utc": "2026-11-30T20:02:37.909555+00:00",
+  "method": "youtube-transcript-api",
+  "review_status": "pending",
+  "redistribution_status": "not_verified",
+  "status": "downloaded",
+  "language_code": "es",
+  "is_generated": true,
+  "segments": 106,
+  "word_occurrences": 755,
+  "raw_path": "data/raw/transcripts/xL5HcDCHYww.json",
+  "raw_sha256": "63b68f89dcb093f40fdbbd285126bbf2f60c2e2a14d06ad1510cb0e68fe06cb6",
+  "normalized_path": "data/transcripts/xL5HcDCHYww.jsonl",
+  "normalized_sha256": "3099dc2c7c54b599fc990a18959de8ce1776e7958754da40db3d341507be26ef"
+}

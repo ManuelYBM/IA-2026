@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "max_paragraph_words": 120,
+  "paragraph_gap_seconds": 3,
+  "review_basis": "Inspección textual; cotejo con audio pendiente. Las marcas no son correcciones confirmadas.",
+  "document_holds": [
+    {
+      "video_id": "jJ7fkqGKGBM",
+      "anchor_segment": 13,
+      "expected_text": "stronistas velocidad compadre",
+      "reason": "Varios pasajes poco claros: posibles letras de canción, nombres de figuras y conteos ambiguos. Requiere cotejo con audio antes de usar esta clase en recuperación."
+    }
+  ],
+  "segment_flags": [
+    {
+      "video_id": "pd0he6KVoy4",
+      "segment_index": 7,
+      "expected_text": "cinco seis enchufes chiquitito dos tres",
+      "reason": "Posible nombre de figura mal reconocido; falta cotejar con audio."
+    },
+    {
+      "video_id": "SdYwOasY_xs",
+      "segment_index": 157,
+      "expected_text": "premio que no sólo acaba muchas gracias",
+      "reason": "Frase poco clara en el cierre; no proponer una corrección sin audio."
+    },
+    {
+      "video_id": "MnK74rUNwQc",
+      "segment_index": 125,
+      "expected_text": "o abusado la",
+      "reason": "Frase aislada poco clara; requiere cotejo con audio."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "youtube_id": "jJ7fkqGKGBM",
+  "catalog_title": "Salsa avanzados: Pasos de Oliver Pineda y combos",
+  "collections": [
+    "Salsa en Parejas Avanzado"
+  ],
+  "url": "https://www.youtube.com/watch?v=jJ7fkqGKGBM",
+  "attempted_at_utc": "2026-11-30T20:02:33.359735+00:00",
+  "method": "youtube-transcript-api",
+  "review_status": "pending",
+  "redistribution_status": "not_verified",
+  "status": "downloaded",
+  "language_code": "es",
+  "is_generated": true,
+  "segments": 36,
+  "word_occurrences": 244,
+  "raw_path": "data/raw/transcripts/jJ7fkqGKGBM.json",
+  "raw_sha256": "d0f1a1e454ddfdc9123ac67fa2354feac514003d121e6be241d9478d78e82805",
+  "normalized_path": "data/transcripts/jJ7fkqGKGBM.jsonl",
+  "normalized_sha256": "98c653aa950df5eb266f01609bd1daff81bb2df11219b6c7a11df06c3942623d"
+}

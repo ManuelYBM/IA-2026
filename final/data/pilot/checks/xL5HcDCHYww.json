@@ -1,0 +1,27 @@
+{
+  "youtube_id": "xL5HcDCHYww",
+  "catalog_title": "Bachata en Parejas Intermedio : Headroll simultáneo",
+  "collections": [
+    "Bachata en Parejas Inter."
+  ],
+  "selection_reason": "Bachata intermedia: headroll simultáneo.",
+  "checked_at_utc": "2026-11-30T19:48:12.967987+00:00",
+  "method": "youtube_watch_page_player_response",
+  "url": "https://www.youtube.com/watch?v=xL5HcDCHYww&hl=es",
+  "access_status": "available",
+  "visibility": "unlisted",
+  "player_status": "OK",
+  "reason": "",
+  "youtube_title": "230127   Bachata Intermedio",
+  "duration_seconds": 334,
+  "caption_status": "tracks_reported",
+  "caption_tracks": [
+    {
+      "language": "es",
+      "name": "Español (generado automáticamente)",
+      "kind": "automatic"
+    }
+  ],
+  "transcript_downloaded": false,
+  "title_differs_from_catalog": true
+}

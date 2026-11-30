@@ -1,0 +1,312 @@
+{
+  "summary": {
+    "selected": 10,
+    "checked_or_cached": 10,
+    "access_statuses": {
+      "available": 10
+    },
+    "visibility": {
+      "public": 7,
+      "unlisted": 3
+    },
+    "caption_statuses": {
+      "tracks_reported": 10
+    },
+    "with_automatic_spanish": 10,
+    "transcripts_downloaded": 0
+  },
+  "limitations": [
+    "Resultado observado desde esta conexión y sin iniciar sesión; puede cambiar.",
+    "Las pistas reportadas todavía no se han descargado ni revisado.",
+    "No se clasifica como sin subtítulos un video cuyo acceso no se pudo verificar.",
+    "no_tracks_reported significa que la página no expuso pistas, no una ausencia definitiva.",
+    "No se verificó permiso para redistribuir las transcripciones."
+  ],
+  "results": [
+    {
+      "youtube_id": "gfvrqz3RnkE",
+      "catalog_title": "Salsa en Parejas Básico - 01 : Básico, laterales y cumbia",
+      "collections": [
+        "Salsa en Parejas Básico"
+      ],
+      "selection_reason": "Salsa en pareja básica: básico, laterales y cumbia.",
+      "checked_at_utc": "2026-11-30T19:48:05.529311+00:00",
+      "method": "youtube_watch_page_player_response",
+      "url": "https://www.youtube.com/watch?v=gfvrqz3RnkE&hl=es",
+      "access_status": "available",
+      "visibility": "public",
+      "player_status": "OK",
+      "reason": "",
+      "youtube_title": "¡Aprende a bailar #salsa en 3 minutos! ¿Tienes dos pies izquierdos? 3 pasos básicos :)",
+      "duration_seconds": 223,
+      "caption_status": "tracks_reported",
+      "caption_tracks": [
+        {
+          "language": "es",
+          "name": "Español (generado automáticamente)",
+          "kind": "automatic"
+        }
+      ],
+      "transcript_downloaded": false,
+      "title_differs_from_catalog": true
+    },
+    {
+      "youtube_id": "qrNYnfDtwDo",
+      "catalog_title": "5 Fundamentos de Salsa: 01 - Básico, laterales y media vuelta",
+      "collections": [
+        "Salsa en Parejas Básico"
+      ],
+      "selection_reason": "Fundamentos de salsa: básico, laterales y media vuelta.",
+      "checked_at_utc": "2026-11-30T19:48:06.481091+00:00",
+      "method": "youtube_watch_page_player_response",
+      "url": "https://www.youtube.com/watch?v=qrNYnfDtwDo&hl=es",
+      "access_status": "available",
+      "visibility": "public",
+      "player_status": "OK",
+      "reason": "",
+      "youtube_title": "¡Salsa para dummies gratis! : 01 - Básico, laterales y media vuelta",
+      "duration_seconds": 755,
+      "caption_status": "tracks_reported",
+      "caption_tracks": [
+        {
+          "language": "es",
+          "name": "Español (generado automáticamente)",
+          "kind": "automatic"
+        }
+      ],
+      "transcript_downloaded": false,
+      "title_differs_from_catalog": true
+    },
+    {
+      "youtube_id": "pd0he6KVoy4",
+      "catalog_title": "Salsa parejas nivel 2 : Cross body lead y vueltas sencillas",
+      "collections": [
+        "Salsa en Parejas Intermedio"
+      ],
+      "selection_reason": "Salsa en pareja intermedia: cross body lead y vueltas sencillas.",
+      "checked_at_utc": "2026-11-30T19:48:07.725985+00:00",
+      "method": "youtube_watch_page_player_response",
+      "url": "https://www.youtube.com/watch?v=pd0he6KVoy4&hl=es",
+      "access_status": "available",
+      "visibility": "unlisted",
+      "player_status": "OK",
+      "reason": "",
+      "youtube_title": "221208   01 Cross body lead y vueltas",
+      "duration_seconds": 224,
+      "caption_status": "tracks_reported",
+      "caption_tracks": [
+        {
+          "language": "es",
+          "name": "Español (generado automáticamente)",
+          "kind": "automatic"
+        }
+      ],
+      "transcript_downloaded": false,
+      "title_differs_from_catalog": true
+    },
+    {
+      "youtube_id": "jJ7fkqGKGBM",
+      "catalog_title": "Salsa avanzados: Pasos de Oliver Pineda y combos",
+      "collections": [
+        "Salsa en Parejas Avanzado"
+      ],
+      "selection_reason": "Salsa avanzada: pasos y combinaciones.",
+      "checked_at_utc": "2026-11-30T19:48:08.623820+00:00",
+      "method": "youtube_watch_page_player_response",
+      "url": "https://www.youtube.com/watch?v=jJ7fkqGKGBM&hl=es",
+      "access_status": "available",
+      "visibility": "unlisted",
+      "player_status": "OK",
+      "reason": "",
+      "youtube_title": "Salsa intermedio avanzado 18 de mayo 22 : pasos de oliver pineda",
+      "duration_seconds": 158,
+      "caption_status": "tracks_reported",
+      "caption_tracks": [
+        {
+          "language": "es",
+          "name": "Español (generado automáticamente)",
+          "kind": "automatic"
+        }
+      ],
+      "transcript_downloaded": false,
+      "title_differs_from_catalog": true
+    },
+    {
+      "youtube_id": "z-WvnBDCLF0",
+      "catalog_title": "Salsa Pasos Libres: Intermedio - 01",
+      "collections": [
+        "Pasos Libres de Salsa y más"
+      ],
+      "selection_reason": "Pasos libres de salsa, nivel intermedio.",
+      "checked_at_utc": "2026-11-30T19:48:09.415688+00:00",
+      "method": "youtube_watch_page_player_response",
+      "url": "https://www.youtube.com/watch?v=z-WvnBDCLF0&hl=es",
+      "access_status": "available",
+      "visibility": "public",
+      "player_status": "OK",
+      "reason": "",
+      "youtube_title": "Salsa Pasos Libres: Intermedio - 01",
+      "duration_seconds": 456,
+      "caption_status": "tracks_reported",
+      "caption_tracks": [
+        {
+          "language": "es",
+          "name": "Español (generado automáticamente)",
+          "kind": "automatic"
+        }
+      ],
+      "transcript_downloaded": false,
+      "title_differs_from_catalog": false
+    },
+    {
+      "youtube_id": "SdYwOasY_xs",
+      "catalog_title": "Salsa Pasos Libres: On2 - 01",
+      "collections": [
+        "Pasos Libres de Salsa y más"
+      ],
+      "selection_reason": "Pasos libres de salsa On2.",
+      "checked_at_utc": "2026-11-30T19:48:10.381713+00:00",
+      "method": "youtube_watch_page_player_response",
+      "url": "https://www.youtube.com/watch?v=SdYwOasY_xs&hl=es",
+      "access_status": "available",
+      "visibility": "public",
+      "player_status": "OK",
+      "reason": "",
+      "youtube_title": "Salsa Pasos Libres: On2 - 01",
+      "duration_seconds": 492,
+      "caption_status": "tracks_reported",
+      "caption_tracks": [
+        {
+          "language": "es",
+          "name": "Español (generado automáticamente)",
+          "kind": "automatic"
+        }
+      ],
+      "transcript_downloaded": false,
+      "title_differs_from_catalog": false
+    },
+    {
+      "youtube_id": "w3aW1csfFqs",
+      "catalog_title": "5 Fundamentos de Bachata: 01 - Paso Básico",
+      "collections": [
+        "Bachata en Parejas Básico"
+      ],
+      "selection_reason": "Fundamentos de bachata: paso básico.",
+      "checked_at_utc": "2026-11-30T19:48:11.202277+00:00",
+      "method": "youtube_watch_page_player_response",
+      "url": "https://www.youtube.com/watch?v=w3aW1csfFqs&hl=es",
+      "access_status": "available",
+      "visibility": "public",
+      "player_status": "OK",
+      "reason": "",
+      "youtube_title": "¡Aprende bachata fácil! 5 Fundamentos de Bachata: Paso Básico",
+      "duration_seconds": 902,
+      "caption_status": "tracks_reported",
+      "caption_tracks": [
+        {
+          "language": "ar",
+          "name": "Árabe (generado automáticamente)",
+          "kind": "automatic"
+        },
+        {
+          "language": "es",
+          "name": "Español (generado automáticamente)",
+          "kind": "automatic"
+        },
+        {
+          "language": "en-US",
+          "name": "Inglés (Estados Unidos) (generado automáticamente)",
+          "kind": "automatic"
+        },
+        {
+          "language": "pt-BR",
+          "name": "Portugués (Brasil) (generado automáticamente)",
+          "kind": "automatic"
+        }
+      ],
+      "transcript_downloaded": false,
+      "title_differs_from_catalog": true
+    },
+    {
+      "youtube_id": "bnixOUG1cOQ",
+      "catalog_title": "5 Fundamentos de Bachata: 04 - Vueltas por delante",
+      "collections": [
+        "Bachata en Parejas Básico"
+      ],
+      "selection_reason": "Fundamentos de bachata: vueltas por delante.",
+      "checked_at_utc": "2026-11-30T19:48:12.077803+00:00",
+      "method": "youtube_watch_page_player_response",
+      "url": "https://www.youtube.com/watch?v=bnixOUG1cOQ&hl=es",
+      "access_status": "available",
+      "visibility": "public",
+      "player_status": "OK",
+      "reason": "",
+      "youtube_title": "5 Fundamentos de Bachata: 04 - Vueltas por delante",
+      "duration_seconds": 1128,
+      "caption_status": "tracks_reported",
+      "caption_tracks": [
+        {
+          "language": "es",
+          "name": "Español (generado automáticamente)",
+          "kind": "automatic"
+        }
+      ],
+      "transcript_downloaded": false,
+      "title_differs_from_catalog": false
+    },
+    {
+      "youtube_id": "xL5HcDCHYww",
+      "catalog_title": "Bachata en Parejas Intermedio : Headroll simultáneo",
+      "collections": [
+        "Bachata en Parejas Inter."
+      ],
+      "selection_reason": "Bachata intermedia: headroll simultáneo.",
+      "checked_at_utc": "2026-11-30T19:48:12.967987+00:00",
+      "method": "youtube_watch_page_player_response",
+      "url": "https://www.youtube.com/watch?v=xL5HcDCHYww&hl=es",
+      "access_status": "available",
+      "visibility": "unlisted",
+      "player_status": "OK",
+      "reason": "",
+      "youtube_title": "230127   Bachata Intermedio",
+      "duration_seconds": 334,
+      "caption_status": "tracks_reported",
+      "caption_tracks": [
+        {
+          "language": "es",
+          "name": "Español (generado automáticamente)",
+          "kind": "automatic"
+        }
+      ],
+      "transcript_downloaded": false,
+      "title_differs_from_catalog": true
+    },
+    {
+      "youtube_id": "MnK74rUNwQc",
+      "catalog_title": "Proyecto Indestructible: Coreografía de Chachachá y Salsa- 01",
+      "collections": [
+        "Pasos Libres de Salsa y más"
+      ],
+      "selection_reason": "Proyecto coreográfico de chachachá y salsa.",
+      "checked_at_utc": "2026-11-30T19:48:13.863709+00:00",
+      "method": "youtube_watch_page_player_response",
+      "url": "https://www.youtube.com/watch?v=MnK74rUNwQc&hl=es",
+      "access_status": "available",
+      "visibility": "public",
+      "player_status": "OK",
+      "reason": "",
+      "youtube_title": "Proyecto Indestructible: Coreografía de Chachachá y Salsa- 01",
+      "duration_seconds": 769,
+      "caption_status": "tracks_reported",
+      "caption_tracks": [
+        {
+          "language": "es",
+          "name": "Español (generado automáticamente)",
+          "kind": "automatic"
+        }
+      ],
+      "transcript_downloaded": false,
+      "title_differs_from_catalog": false
+    }
+  ]
+}

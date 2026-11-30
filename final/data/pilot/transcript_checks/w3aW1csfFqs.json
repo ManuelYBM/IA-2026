@@ -1,0 +1,21 @@
+{
+  "youtube_id": "w3aW1csfFqs",
+  "catalog_title": "5 Fundamentos de Bachata: 01 - Paso Básico",
+  "collections": [
+    "Bachata en Parejas Básico"
+  ],
+  "url": "https://www.youtube.com/watch?v=w3aW1csfFqs",
+  "attempted_at_utc": "2026-11-30T20:02:35.972563+00:00",
+  "method": "youtube-transcript-api",
+  "review_status": "pending",
+  "redistribution_status": "not_verified",
+  "status": "downloaded",
+  "language_code": "es",
+  "is_generated": true,
+  "segments": 318,
+  "word_occurrences": 2003,
+  "raw_path": "data/raw/transcripts/w3aW1csfFqs.json",
+  "raw_sha256": "4859a449f68b8a06f59f825beadb245eb875bef273e6288dc8bd9d14f00a5304",
+  "normalized_path": "data/transcripts/w3aW1csfFqs.jsonl",
+  "normalized_sha256": "8b1aba462a57ddf4e348bb11ae8802e2c8fadd84ccf0b806a9385900c9e20d36"
+}

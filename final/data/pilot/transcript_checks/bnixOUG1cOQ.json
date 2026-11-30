@@ -1,0 +1,21 @@
+{
+  "youtube_id": "bnixOUG1cOQ",
+  "catalog_title": "5 Fundamentos de Bachata: 04 - Vueltas por delante",
+  "collections": [
+    "Bachata en Parejas Básico"
+  ],
+  "url": "https://www.youtube.com/watch?v=bnixOUG1cOQ",
+  "attempted_at_utc": "2026-11-30T20:02:36.989930+00:00",
+  "method": "youtube-transcript-api",
+  "review_status": "pending",
+  "redistribution_status": "not_verified",
+  "status": "downloaded",
+  "language_code": "es",
+  "is_generated": true,
+  "segments": 368,
+  "word_occurrences": 2040,
+  "raw_path": "data/raw/transcripts/bnixOUG1cOQ.json",
+  "raw_sha256": "82e353790c4e3542ab92d841ca844fcec69c4c38235b72683400f23a1567f91a",
+  "normalized_path": "data/transcripts/bnixOUG1cOQ.jsonl",
+  "normalized_sha256": "70d84594e2095a4835978183a17b717a1ded10389897d23f5894753adf411949"
+}

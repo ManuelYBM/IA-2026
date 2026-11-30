@@ -1,0 +1,21 @@
+{
+  "youtube_id": "SdYwOasY_xs",
+  "catalog_title": "Salsa Pasos Libres: On2 - 01",
+  "collections": [
+    "Pasos Libres de Salsa y más"
+  ],
+  "url": "https://www.youtube.com/watch?v=SdYwOasY_xs",
+  "attempted_at_utc": "2026-11-30T20:02:35.053611+00:00",
+  "method": "youtube-transcript-api",
+  "review_status": "pending",
+  "redistribution_status": "not_verified",
+  "status": "downloaded",
+  "language_code": "es",
+  "is_generated": true,
+  "segments": 167,
+  "word_occurrences": 1218,
+  "raw_path": "data/raw/transcripts/SdYwOasY_xs.json",
+  "raw_sha256": "a3b4bee9e4a2cba10a7fa9dea7afb6fde9f42558bed12d163d09282c3cd27005",
+  "normalized_path": "data/transcripts/SdYwOasY_xs.jsonl",
+  "normalized_sha256": "e62a9bad69929d2e9a4cb2178d2aceeb48669ff4bef08bc85cb486544d46e745"
+}

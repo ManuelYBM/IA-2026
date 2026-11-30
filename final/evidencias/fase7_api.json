@@ -1,0 +1,51 @@
+{
+  "checked_at_utc": "2026-11-30T20:18:51.846629+00:00",
+  "method": "HTTP real contra Uvicorn local; corpus real del piloto",
+  "base_url": "http://127.0.0.1:8000",
+  "health_http_status": 200,
+  "health": {
+    "status": "ok",
+    "stage": "corpus_preview",
+    "corpus": {
+      "state": "ready",
+      "documents": 10,
+      "eligible_documents": 9
+    },
+    "embeddings_connected": false,
+    "vector_index_connected": false,
+    "generation_connected": false
+  },
+  "corpus_http_status": 200,
+  "documents_listed": 10,
+  "preview_http_status": 200,
+  "config": {
+    "chunk_words": 300,
+    "overlap_words": 60,
+    "max_gap_seconds": 3
+  },
+  "chunks": 129,
+  "documents_chunked": 9,
+  "chunks_per_document": {
+    "gfvrqz3RnkE": 3,
+    "qrNYnfDtwDo": 20,
+    "pd0he6KVoy4": 6,
+    "z-WvnBDCLF0": 6,
+    "SdYwOasY_xs": 7,
+    "w3aW1csfFqs": 25,
+    "bnixOUG1cOQ": 44,
+    "xL5HcDCHYww": 7,
+    "MnK74rUNwQc": 11
+  },
+  "shortest_chunk_words": 1,
+  "longest_chunk_words": 300,
+  "unique_source_words_covered": 11468,
+  "word_coverage_complete": true,
+  "held_class_http_status": 409,
+  "docs_http_status": 200,
+  "openapi_paths": [
+    "/health",
+    "/corpus",
+    "/chunks/preview"
+  ],
+  "limitations": "Sin pruebas de recuperación semántica ni llamadas a Google AI o ChromaDB en esta fase."
+}

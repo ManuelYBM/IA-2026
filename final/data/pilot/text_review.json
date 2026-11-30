@@ -1,0 +1,122 @@
+{
+  "method": "Inspección textual de tres muestras de dos segmentos por clase; métricas de todo el piloto.",
+  "segments_inspected_textually": 60,
+  "segments_compared_against_audio": 0,
+  "total_segments": 1782,
+  "overlapping_adjacent_pairs": 1632,
+  "adjacent_pairs_with_3_or_more_repeated_boundary_words": 4,
+  "segments_with_music_or_applause_marker": 88,
+  "samples": [
+    {
+      "youtube_id": "gfvrqz3RnkE",
+      "sampled_segment_indices": [
+        7,
+        8,
+        47,
+        48,
+        85,
+        86
+      ]
+    },
+    {
+      "youtube_id": "qrNYnfDtwDo",
+      "sampled_segment_indices": [
+        3,
+        4,
+        132,
+        133,
+        234,
+        235
+      ]
+    },
+    {
+      "youtube_id": "pd0he6KVoy4",
+      "sampled_segment_indices": [
+        7,
+        8,
+        47,
+        48,
+        84,
+        85
+      ]
+    },
+    {
+      "youtube_id": "jJ7fkqGKGBM",
+      "sampled_segment_indices": [
+        2,
+        3,
+        7,
+        8,
+        31,
+        32
+      ]
+    },
+    {
+      "youtube_id": "z-WvnBDCLF0",
+      "sampled_segment_indices": [
+        5,
+        6,
+        61,
+        62,
+        115,
+        116
+      ]
+    },
+    {
+      "youtube_id": "SdYwOasY_xs",
+      "sampled_segment_indices": [
+        5,
+        6,
+        91,
+        92,
+        157,
+        158
+      ]
+    },
+    {
+      "youtube_id": "w3aW1csfFqs",
+      "sampled_segment_indices": [
+        6,
+        7,
+        171,
+        172,
+        311,
+        312
+      ]
+    },
+    {
+      "youtube_id": "bnixOUG1cOQ",
+      "sampled_segment_indices": [
+        5,
+        6,
+        194,
+        195,
+        361,
+        362
+      ]
+    },
+    {
+      "youtube_id": "xL5HcDCHYww",
+      "sampled_segment_indices": [
+        3,
+        4,
+        45,
+        46,
+        100,
+        101
+      ]
+    },
+    {
+      "youtube_id": "MnK74rUNwQc",
+      "sampled_segment_indices": [
+        5,
+        6,
+        125,
+        126,
+        228,
+        229
+      ]
+    }
+  ],
+  "review_status": "pending_audio_validation"
+}

@@ -1,0 +1,98 @@
+{
+  "checked_at_utc": "2026-11-30T20:39:44.967488+00:00",
+  "method": "HTTP real contra API local; ChromaDB real; Google AI pendiente de clave",
+  "python": "3.12.16",
+  "versions": {
+    "fastapi": "0.128.8",
+    "pydantic": "2.13.5",
+    "uvicorn": "0.39.0",
+    "google-genai": "3.6.1",
+    "chromadb": "1.5.9",
+    "python-dotenv": "1.2.4"
+  },
+  "google_key_configured": false,
+  "real_google_embeddings_tested": false,
+  "pilot_candidates": {
+    "preview_chunks": 129,
+    "minimum_words": 20,
+    "index_candidates": 70,
+    "short_chunks_skipped": 59,
+    "documents": 9
+  },
+  "http_checks": {
+    "/health": {
+      "http_status": 200,
+      "body": {
+        "status": "ok",
+        "stage": "retrieval",
+        "corpus": {
+          "state": "ready",
+          "documents": 10,
+          "eligible_documents": 9
+        },
+        "google_key_configured": false,
+        "index": {
+          "state": "empty",
+          "chunks": 0
+        },
+        "embeddings_connected": false,
+        "vector_index_connected": true,
+        "generation_connected": false
+      }
+    },
+    "/index": {
+      "http_status": 200,
+      "body": {
+        "state": "empty",
+        "chunks": 0
+      }
+    },
+    "/models": {
+      "http_status": 503,
+      "body": {
+        "detail": {
+          "code": "missing_api_key",
+          "message": "Falta GOOGLE_API_KEY en final/.env. Configura la clave de Google AI Studio."
+        }
+      }
+    },
+    "/ingest": {
+      "http_status": 503,
+      "body": {
+        "detail": {
+          "code": "missing_api_key",
+          "message": "Falta GOOGLE_API_KEY en final/.env. Configura la clave de Google AI Studio."
+        }
+      }
+    },
+    "/search": {
+      "http_status": 200,
+      "body": {
+        "citations": [],
+        "state": "index_empty",
+        "generation_performed": false
+      }
+    },
+    "/search (blank)": {
+      "http_status": 422,
+      "body": {
+        "detail": [
+          {
+            "type": "string_too_short",
+            "loc": [
+              "body",
+              "question"
+            ],
+            "msg": "String should have at least 1 character",
+            "input": "",
+            "ctx": {
+              "min_length": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  "test_evidence": "evidencias/fase8_pruebas.xml",
+  "test_scope": "ChromaDB real con vectores sintéticos y SDK Google simulado. Persistencia comprobada en un proceso nuevo. No mide calidad semántica."
+}

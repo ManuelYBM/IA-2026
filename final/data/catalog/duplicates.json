@@ -1,0 +1,40 @@
+[
+  {
+    "youtube_id": "r-ecYK3Lh2A",
+    "records": [
+      {
+        "collection": "Salsa en Parejas Básico",
+        "collection_index": 0,
+        "row_index": 29,
+        "title": "Salsa en Parejas nivel 2 : cross, setenta y enchufa",
+        "description": "Salsa en Parejas nivel 2 : cross, setenta y enchufa"
+      },
+      {
+        "collection": "Salsa en Parejas Intermedio",
+        "collection_index": 1,
+        "row_index": 8,
+        "title": "Salsa en Parejas nivel 2 : cross, setenta y enchufa",
+        "description": "Salsa en Parejas nivel 2 : cross, setenta y enchufa"
+      }
+    ]
+  },
+  {
+    "youtube_id": "DpKnbBdPb-o",
+    "records": [
+      {
+        "collection": "Salsa en Parejas Básico",
+        "collection_index": 0,
+        "row_index": 32,
+        "title": "Salsa Nivel 2 - Basico - Enchufa con enrollo",
+        "description": "Salsa Nivel 2 - Basico - Enchufa con enrollo"
+      },
+      {
+        "collection": "Salsa en Parejas Intermedio",
+        "collection_index": 1,
+        "row_index": 2,
+        "title": "Salsa Nivel 2 - Basico - Enchufa con enrollo",
+        "description": "Salsa Nivel 2 - Basico - Enchufa con enrollo"
+      }
+    ]
+  }
+]

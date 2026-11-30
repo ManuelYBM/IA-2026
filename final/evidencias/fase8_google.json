@@ -1,0 +1,148 @@
+{
+  "checked_at_utc": "2026-11-30T20:42:58.408774+00:00",
+  "provider": "google_ai",
+  "model_verified": true,
+  "tests": [
+    {
+      "question": "¿Qué pausa hago en el paso básico de salsa?",
+      "expected_sources": [
+        "gfvrqz3RnkE",
+        "qrNYnfDtwDo"
+      ],
+      "http_status": 200,
+      "hits": [
+        {
+          "youtube_id": "gfvrqz3RnkE",
+          "score": 0.8152384757995605,
+          "source_url": "https://www.youtube.com/watch?v=gfvrqz3RnkE&t=0s"
+        },
+        {
+          "youtube_id": "gfvrqz3RnkE",
+          "score": 0.784856915473938,
+          "source_url": "https://www.youtube.com/watch?v=gfvrqz3RnkE&t=85s"
+        },
+        {
+          "youtube_id": "qrNYnfDtwDo",
+          "score": 0.7737120389938354,
+          "source_url": "https://www.youtube.com/watch?v=qrNYnfDtwDo&t=5s"
+        }
+      ],
+      "source_hit_at_3": true
+    },
+    {
+      "question": "¿Cómo se desplaza el paso básico de bachata y cómo se marca la puntita?",
+      "expected_sources": [
+        "w3aW1csfFqs"
+      ],
+      "http_status": 200,
+      "hits": [
+        {
+          "youtube_id": "w3aW1csfFqs",
+          "score": 0.7797538638114929,
+          "source_url": "https://www.youtube.com/watch?v=w3aW1csfFqs&t=76s"
+        },
+        {
+          "youtube_id": "w3aW1csfFqs",
+          "score": 0.7722724080085754,
+          "source_url": "https://www.youtube.com/watch?v=w3aW1csfFqs&t=812s"
+        },
+        {
+          "youtube_id": "w3aW1csfFqs",
+          "score": 0.7649880051612854,
+          "source_url": "https://www.youtube.com/watch?v=w3aW1csfFqs&t=3s"
+        }
+      ],
+      "source_hit_at_3": true
+    },
+    {
+      "question": "¿Cómo coloco las palmas de las manos para bailar salsa en pareja?",
+      "expected_sources": [
+        "gfvrqz3RnkE"
+      ],
+      "http_status": 200,
+      "hits": [
+        {
+          "youtube_id": "gfvrqz3RnkE",
+          "score": 0.7691308259963989,
+          "source_url": "https://www.youtube.com/watch?v=gfvrqz3RnkE&t=85s"
+        },
+        {
+          "youtube_id": "gfvrqz3RnkE",
+          "score": 0.7615942358970642,
+          "source_url": "https://www.youtube.com/watch?v=gfvrqz3RnkE&t=0s"
+        },
+        {
+          "youtube_id": "pd0he6KVoy4",
+          "score": 0.7148523926734924,
+          "source_url": "https://www.youtube.com/watch?v=pd0he6KVoy4&t=132s"
+        }
+      ],
+      "source_hit_at_3": true
+    }
+  ],
+  "ingest": {
+    "http_status": 200,
+    "result": {
+      "documents_indexed": 9,
+      "chunks_indexed": 70,
+      "chunks_embedded_now": 70,
+      "chunks_reused": 0,
+      "short_chunks_skipped": 59,
+      "embedding_spec": {
+        "provider": "google_ai",
+        "model": "gemini-embedding-001",
+        "dimensions": 768,
+        "document_task": "RETRIEVAL_DOCUMENT",
+        "query_task": "RETRIEVAL_QUERY",
+        "normalization": "l2",
+        "distance": "cosine",
+        "adapter_version": 1
+      },
+      "google_model_verified": true
+    }
+  },
+  "persistence_new_process": {
+    "chunks": 70,
+    "dimensions": 768,
+    "self_match": true,
+    "google_model_verified": true
+  },
+  "retrieval_scope": "Tres preguntas de comprobación, con fuentes esperadas definidas antes de consultar; no es una evaluación exhaustiva.",
+  "health_after_ingest": {
+    "status": "ok",
+    "stage": "retrieval",
+    "corpus": {
+      "state": "ready",
+      "documents": 10,
+      "eligible_documents": 9
+    },
+    "google_key_configured": true,
+    "index": {
+      "state": "ready",
+      "signature": "0c54efd1a956ec9d5437f3d3f2026989bb4f70e3d961fa85a657908f47114798",
+      "corpus_manifest_sha256": "9c1fb59dbe1cd23ce357d5d0259bee00a070668b241e8b529d87af3586984108",
+      "embedding_fingerprint": "b30930a2aadf25eef43bd88af945588e73b60fb0ca6b46763c229124e5f7f493",
+      "embedding_spec": {
+        "provider": "google_ai",
+        "model": "gemini-embedding-001",
+        "dimensions": 768,
+        "document_task": "RETRIEVAL_DOCUMENT",
+        "query_task": "RETRIEVAL_QUERY",
+        "normalization": "l2",
+        "distance": "cosine",
+        "adapter_version": 1
+      },
+      "google_model_verified": true,
+      "chunks": 70,
+      "documents": 9,
+      "chunk_words": 300,
+      "overlap_words": 60,
+      "min_chunk_words": 20,
+      "activated_at_utc": "2026-11-30T20:43:01.063716+00:00",
+      "collection": "astro_0c54efd1a956ec9d5437f3d3f2026989"
+    },
+    "embeddings_connected": true,
+    "vector_index_connected": true,
+    "generation_connected": false
+  }
+}

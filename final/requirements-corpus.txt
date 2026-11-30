@@ -1,0 +1,2 @@
+# Herramientas del corpus para la misma .venv de Python 3.12 del backend.
+youtube-transcript-api==1.2.5
