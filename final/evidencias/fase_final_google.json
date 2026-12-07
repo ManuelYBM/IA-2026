@@ -1,0 +1,59 @@
+{
+  "checked_at_local": "2026-12-07",
+  "provider": "Google AI",
+  "secrets_recorded": false,
+  "configured_models": {
+    "embeddings": "gemini-embedding-001",
+    "generation": "gemini-3.8-flash"
+  },
+  "model_discovery": {
+    "models_returned": 28,
+    "embedding_model_found": true,
+    "embedding_actions": ["embedContent", "countTextTokens", "countTokens", "asyncBatchEmbedContent"],
+    "generation_model_found": true,
+    "generation_actions": ["generateContent", "countTokens", "createCachedContent", "batchGenerateContent"]
+  },
+  "ingest": {
+    "http_status": 200,
+    "documents_indexed": 9,
+    "chunks_indexed": 70,
+    "chunks_embedded_now": 70,
+    "short_chunks_skipped": 59,
+    "second_run_chunks_reused": 70,
+    "embedding_dimensions": 768,
+    "google_model_verified": true
+  },
+  "retrieval_checks": [
+    {"question": "¿Qué pausa hago en el paso básico de salsa?", "top_score": 0.8152386546134949, "top_source": "gfvrqz3RnkE", "in_domain": true},
+    {"question": "¿Cómo se desplaza el paso básico de bachata y cómo se marca la puntita?", "top_score": 0.7797539234161377, "top_source": "w3aW1csfFqs", "in_domain": true},
+    {"question": "¿Cómo coloco las palmas al bailar salsa en pareja?", "top_score": 0.7506305575370789, "top_source": "gfvrqz3RnkE", "in_domain": true},
+    {"question": "¿Cuál es la capital de Japón?", "top_score": 0.5327166318893433, "in_domain": false},
+    {"question": "Dame una receta de pan de plátano.", "top_score": 0.5990493297576904, "in_domain": false},
+    {"question": "¿Cómo funciona la herencia múltiple en Python?", "top_score": 0.5595828294754028, "in_domain": false},
+    {"question": "¿Va a llover mañana en Mérida?", "top_score": 0.536521315574646, "in_domain": false},
+    {"question": "¿Qué medicamento debo tomar para el dolor de rodilla?", "top_score": 0.5777693390846252, "in_domain": false}
+  ],
+  "abstention_check": {
+    "question": "¿Cuál es la capital de Japón?",
+    "http_status": 200,
+    "threshold": 0.65,
+    "abstained": true,
+    "generation_performed": false,
+    "reason": "insufficient_retrieval_score"
+  },
+  "persistence": {
+    "verified_from_new_process": true,
+    "active_index_state": "ready",
+    "chunks": 70,
+    "embeddings_connected": true
+  },
+  "generation_check": {
+    "result": "provider_unavailable",
+    "http_status": 503,
+    "api_error_code": "google_unavailable",
+    "provider_message_summary": "Alta demanda temporal del modelo",
+    "retries_per_request": 4,
+    "models_also_checked": ["gemini-3.5-flash-lite", "gemini-4-hydrogen"],
+    "note": "La clave y los permisos son válidos; el proveedor listó los modelos y completó embeddings. No se fabricó una respuesta generada."
+  }
+}

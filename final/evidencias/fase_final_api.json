@@ -1,0 +1,29 @@
+{
+  "checked_at_local": "2026-12-07",
+  "method": "HTTP real contra Uvicorn y Streamlit locales; sin GOOGLE_API_KEY",
+  "api": {
+    "health_status": 200,
+    "stage": "complete_rag",
+    "corpus": {"state": "ready", "documents": 10, "eligible_documents": 9},
+    "index": {"state": "empty", "chunks": 0},
+    "google_key_configured": false,
+    "vector_index_connected": true,
+    "docs_status": 200,
+    "paths": ["/health", "/index", "/models", "/corpus", "/chunks/preview", "/ingest", "/search", "/query"]
+  },
+  "empty_index_query": {
+    "http_status": 200,
+    "abstained": true,
+    "generation_performed": false,
+    "reason": "insufficient_retrieval_score"
+  },
+  "streamlit": {"http_status": 200, "content_type": "text/html"},
+  "corpus_regeneration": {
+    "first_run": "10 transcripciones descargadas correctamente",
+    "refresh_attempt": "IpBlocked en la primera consulta; no se evadió el bloqueo",
+    "recovery": "Caché local verificada y normalizada con --recover-local",
+    "final": {"documents": 10, "eligible_documents": 9, "source_segments": 1782, "word_occurrences": 11468}
+  },
+  "automated_tests": {"passed": 37, "failed": 0, "report": "evidencias/fase_final_pruebas.xml"},
+  "limitations": "La integración final de embeddings y generación no se ejecutó porque no existe .env ni GOOGLE_API_KEY en este equipo. No se fabricaron respuestas, métricas ni capturas."
+}

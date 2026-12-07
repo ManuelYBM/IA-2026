@@ -12,3 +12,5 @@ data/transcripts/
 data/corpus/*
 !data/corpus/.gitkeep
 data/review/
+data/uploads/
+data/imports/

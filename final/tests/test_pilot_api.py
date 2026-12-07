@@ -97,7 +97,7 @@ def test_health_corpus_preview_and_openapi(prepared_root):
     assert preview["chunks"][0]["youtube_id"] == "abcdefghijk"
     assert client.get("/docs").status_code == 200
     assert set(client.get("/openapi.json").json()["paths"]) == {
-        "/health", "/corpus", "/chunks/preview", "/models", "/index", "/ingest", "/search",
+        "/health", "/corpus", "/chunks/preview", "/models", "/index", "/ingest", "/search", "/query",
     }
 
 

@@ -1,14 +1,17 @@
 # Astro AI — Proyecto final de Inteligencia Artificial
 
-Asistente RAG sobre clases de Astro. Proyecto en construcción por etapas.
-Hasta esta etapa se importa el catálogo, se comprueba el acceso de un piloto
-de 10 clases y se preparan documentos a partir de sus subtítulos automáticos
-en español con tiempos. Nueve clases tienen texto para el corpus provisional;
-una está en revisión y fuera de recuperación. La API local ya permite revisar
-el corpus y previsualizar fragmentos. Están implementados el conector de
-embeddings de Google AI y la recuperación persistente con ChromaDB. Ya se
-verificó el modelo con Google y se indexaron 70 fragmentos de las 9 clases.
-Generación, chat y cotejo con audio todavía están pendientes.
+Asistente RAG completo sobre clases de Astro. Importa el catálogo, prepara un
+piloto de 10 clases a partir de subtítulos con tiempos, indexa 9 documentos
+elegibles con embeddings de Google AI y ChromaDB, recupera evidencia y pide a
+Gemini una respuesta en español con citas verificadas. Si el corpus no cubre la
+consulta, Gemini responde en modo general sin citas. Incluye API FastAPI,
+interfaz Streamlit, carga de TXT/Markdown/PDF, evaluación, reporte y
+guía de defensa. Una clase permanece en revisión y fuera de recuperación.
+
+El cotejo completo de subtítulos con audio y la validación técnica por
+instructores siguen pendientes y se muestran como limitaciones, no como
+resultados completados. La integración real previa verificó 70 fragmentos con
+Google; la generación final debe repetirse con la clave local del evaluador.
 
 ## Fuentes de referencia
 
@@ -17,15 +20,15 @@ Generación, chat y cotejo con audio todavía están pendientes.
 - Notebooks revisadas: `RAG/Notebooks/01` a `04`, en la misma revisión.
 - Catálogo: [Astro Videos](https://github.com/losquenocuentan567/losquenocuentan567.github.io),
   revisión `656f42367ababe1b35cb579bb8b613811ec8e041`.
-- Indicaciones adicionales: PDF `Superprompt_Astro_AI-2.pdf` suministrado
+- Indicaciones adicionales: PDF `Superprompt_Astro_AI.pdf` suministrado
   por el usuario. El avance se revisa con el usuario en cada etapa.
 
 ## Estructura
 
 | Carpeta | Uso |
 |---|---|
-| `app/` | API, corpus, chunking, conector Google AI y ChromaDB; generación pendiente |
-| `ui/` | Pendiente: interfaz Streamlit, cliente HTTP de la API |
+| `app/` | API, corpus, carga de documentos, chunking, Google AI, ChromaDB y generación citada |
+| `ui/` | Interfaz Streamlit; cliente HTTP sin acceso directo a Google o Chroma |
 | `scripts/` | Catálogo, comprobaciones de acceso, subtítulos y preparación del corpus |
 | `data/catalog/` | Catálogo normalizado, incidencias y manifiesto de fuentes |
 | `data/pilot/` | Selección de 10 clases y comprobaciones reales de YouTube |
@@ -34,8 +37,8 @@ Generación, chat y cotejo con audio todavía están pendientes.
 | `data/corpus/` | Documentos Markdown legibles y JSON con bloques trazables; excluidos de Git |
 | `data/review/` | Segmentos apartados y registro de marcadores retirados; excluidos de Git |
 | `tests/` | Pruebas de API, fragmentación, adaptador Google simulado y ChromaDB real con vectores sintéticos |
-| `docs/` | Pendiente: matriz de requisitos, evaluación y reporte |
-| `evidencias/` | Resultados HTTP reales; capturas del sistema completo pendientes |
+| `docs/` | Revisión del corpus, matriz de requisitos, reporte y guía de defensa |
+| `evidencias/` | Pruebas, ejecuciones HTTP e integraciones reales; capturas finales pendientes |
 
 ## Importar el catálogo
 
@@ -280,8 +283,8 @@ la recuperación. Todavía no se ha evaluado la calidad semántica de la búsque
 
 `/health` distingue la configuración de la clave, el estado del índice y la
 verificación previa del modelo para el índice activo. No llama a Google para
-comprobar disponibilidad en cada petición. `/query` y Streamlit todavía están
-pendientes; la vista previa no indexa ni genera respuestas.
+comprobar disponibilidad en cada petición. Esta fue la base sobre la que se
+añadieron `/query` y Streamlit en la fase final descrita más adelante.
 
 ### Validación realizada
 
@@ -352,9 +355,9 @@ curl -X POST http://127.0.0.1:8000/search \
   -d '{"question":"¿Cómo practico el paso básico de bachata?","top_k":3}'
 ```
 
-La ingesta de esta etapa acepta el corpus ya preparado, no archivos arbitrarios
-ni PDFs. La carga general desde Streamlit y su integración con `/ingest` se
-añadirán después. Los documentos en revisión permanecen fuera del índice.
+La ingesta inicial aceptaba el corpus ya preparado. La fase final conserva ese
+flujo y añade archivos TXT, Markdown y PDF con texto, además de rutas limitadas
+a `data/imports/`. Los documentos en revisión permanecen fuera del índice.
 
 Como punto de partida, `min_chunk_words=20` aparta 59 fragmentos muy cortos y
 deja 70 candidatos de las 9 clases. Es una heurística provisional, no una
@@ -363,14 +366,15 @@ los textos originales y la vista previa completa permanecen disponibles.
 
 Se envían a Google los textos de los fragmentos en lotes de hasta 16 y, al
 consultar, la pregunta. Chroma guarda localmente textos, metadatos y vectores
-en `chroma/`. La generación de respuestas todavía no envía solicitudes a Gemini.
+en `chroma/`. `/query` envía después a Gemini únicamente la pregunta, el perfil
+opcional y los fragmentos recuperados numerados.
 
 El índice usa distancia coseno. La respuesta expone `distance` y
 `score = 1 - distance`, aproximadamente entre -1 y 1: un score mayor indica
 mayor similitud y no es una probabilidad de que el consejo sea correcto.
 `top_k` tiene valor predeterminado 3 y máximo 10. Puede filtrarse por `youtube_id`.
-`/search` devuelve candidatos; todavía no aplica un criterio validado de
-abstención para preguntas fuera del dominio.
+`/search` devuelve candidatos sin generar. `/query` aplica el criterio de
+abstención y la validación de citas de la fase final.
 
 ### Persistencia y reanudación
 
@@ -410,6 +414,177 @@ Son comprobaciones iniciales, no una medición exhaustiva de calidad.
   proceso nuevo. La evidencia anterior a configurar la clave se conserva
   como registro histórico.
 
-El siguiente paso es conectar Gemini para redactar respuestas con citas y
-abstenerse cuando falte evidencia. Después se ampliará la evaluación y se
-integrará la interfaz Streamlit.
+## Sistema completo — fase final
+
+### Arquitectura
+
+```mermaid
+flowchart TD
+    U[Alumno de Astro] <--> UI[Streamlit :8501]
+    UI <-->|HTTP JSON| API[FastAPI :8000]
+    subgraph Preparacion del corpus
+        CAT[Catalogo Astro] --> TR[Transcripciones autorizadas]
+        TR --> DOC[Documentos con metadatos]
+        CAT --> DOC
+    end
+    DOC -->|Ingesta| API
+    API --> CH[Chunking con overlap]
+    CH --> E[Google AI Embeddings]
+    API -->|Pregunta| E
+    E -->|Vectores de documentos| DB[(ChromaDB persistente)]
+    E -->|Vector de pregunta| DB
+    DB -->|Top-k chunks y scores| API
+    API -->|Pregunta y evidencia| G[Gemini]
+    G -->|Respuesta citada o general| API
+    API -.->|Opcional| V[Validador de secuencias]
+    V -.->|Reglas verificadas| API
+```
+
+RAG no reentrena Gemini. El conocimiento permanece en documentos y vectores
+locales; los fragmentos relevantes se incorporan como contexto al consultar.
+Google AI genera embeddings y redacta la respuesta. ChromaDB persiste y busca
+vectores. Streamlit solo consume FastAPI por HTTP.
+
+### Configuración e instalación
+
+Se probó la instalación completa con Python 3.14.7 en Windows. Los mismos
+comandos generales sirven en macOS/Linux cambiando la activación del entorno:
+
+```bash
+python -m venv .venv
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
+# macOS/Linux
+source .venv/bin/activate
+
+python -m pip install -r requirements-dev.txt -r requirements-corpus.txt
+cp .env.example .env
+```
+
+Completa `GOOGLE_API_KEY` en `.env`. De forma opcional, crea una clave separada
+en [OpenAI API Keys](https://platform.openai.com/api-keys) y colócala en
+`OPENAI_API_KEY`. La suscripción de ChatGPT no incluye uso de API: la
+facturación de la plataforma es independiente.
+
+```dotenv
+GOOGLE_API_KEY=
+EMBEDDING_MODEL=gemini-embedding-001
+EMBEDDING_DIMENSIONS=768
+GENERATION_MODEL=gemini-3.5-flash-lite
+MIN_RELEVANCE_SCORE=0.65
+GENERATION_PROVIDER=auto
+OPENAI_API_KEY=
+OPENAI_GENERATION_MODEL=gpt-6.2-sol
+```
+
+`.env`, `chroma/`, transcripciones y cargas locales están excluidos de Git.
+Con `GENERATION_PROVIDER=auto`, Gemini permanece como proveedor principal para
+cumplir el enunciado; si Google devuelve indisponibilidad temporal, OpenAI se
+usa como respaldo cuando su clave está configurada. Los valores `google` y
+`openai` fuerzan un proveedor. Cada respuesta informa `generation_provider` y
+`generation_model`, por lo que el respaldo nunca se presenta como Gemini.
+La API consulta `/models` para ver qué modelos permite la cuenta. Si Google
+retira el modelo generativo, actualiza `GENERATION_MODEL` por uno que anuncie
+`generateContent`; no cambies el modelo de embeddings de un índice existente
+sin volver a ingerir.
+
+### Preparar el piloto y ejecutar
+
+Los textos completos no se distribuyen en Git. Se regeneran desde las pistas
+autorizadas y después se levantan API y UI en terminales distintas:
+
+```bash
+python scripts/fetch_transcripts.py
+python scripts/prepare_corpus.py
+
+# Terminal 1
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+
+# Terminal 2
+python -m streamlit run ui/streamlit_app.py --server.port 8501
+```
+
+Si YouTube bloquea temporalmente una actualización pero ya existen descargas
+locales verificables, se reconstruyen los JSONL y manifiestos sin consultar la
+red mediante `python scripts/fetch_transcripts.py --recover-local`. Un
+`--refresh` fallido conserva el último resultado válido.
+
+Abre <http://127.0.0.1:8501>. En **Ingestar**, indexa el corpus Astro. FastAPI
+queda documentado en <http://127.0.0.1:8000/docs>.
+
+También puede indexarse una lista de rutas, siempre dentro de
+`final/data/imports/`:
+
+```bash
+curl -X POST http://127.0.0.1:8000/ingest \
+  -H 'Content-Type: application/json' \
+  -d '{"paths":["data/imports/apuntes.md"],"chunk_words":300,"overlap_words":60}'
+```
+
+La UI permite cargar hasta 20 archivos `.txt`, `.md` o `.pdf`, 10 MB por
+archivo y 30 MB en total. Un PDF escaneado sin texto se rechaza. Indexar cargas
+activa un índice independiente; no modifica el corpus Astro original.
+
+### Consultar con generación y citas
+
+```bash
+curl -X POST http://127.0.0.1:8000/query \
+  -H 'Content-Type: application/json' \
+  -d '{"question":"¿Cómo practico el paso básico de bachata?","top_k":3,"level":"Básico"}'
+```
+
+La respuesta contiene `answer`, `citations`, `abstained`, el modelo y el umbral.
+Cada evidencia recibe `citation_index`; `used_in_answer` indica cuáles citó el
+modelo generativo. La API rechaza una salida que cite índices inexistentes o que
+omita las marcas `[n]` declaradas. Ambos proveedores usan salida estructurada.
+
+La consulta funciona en dos modos. Si la evidencia supera el umbral y cubre la
+pregunta, la respuesta queda anclada al corpus y usa citas `[n]`. Si el score es
+bajo, la evidencia no cubre la pregunta o la salida documental no puede validar
+sus citas, Gemini responde con conocimiento general, sin atribuirlo al corpus y
+sin mostrar fragmentos irrelevantes. Una falla de clave, cuota, red o modelo
+sigue siendo un error separado.
+
+### Pruebas y evaluación
+
+```bash
+python -m pytest -q --junitxml=evidencias/fase_final_pruebas.xml
+python scripts/evaluate_rag.py --output evidencias/evaluacion_final.json
+```
+
+La suite final ejecutó **37 pruebas** con éxito. Usa ChromaDB real y proveedores
+Google simulados de forma explícita en las pruebas automatizadas. La ejecución
+del 7 de diciembre de 2026 verificó por HTTP Uvicorn, `/docs`, `/query` con
+índice vacío y Streamlit; está en `evidencias/fase_final_api.json`. No había
+`GOOGLE_API_KEY`, por lo que no se declara una integración final de generación.
+
+Una ejecución posterior con clave válida verificó los dos modelos, generó los
+70 embeddings, reabrió el índice desde procesos nuevos y calibró el umbral con
+3 preguntas del dominio y 5 ajenas. Está registrada en
+`evidencias/fase_final_google.json`. Google respondió 503 por alta demanda al
+probar generación con varios modelos; el adaptador reintenta cuatro veces y
+devuelve `google_unavailable` sin confundirlo con abstención. La respuesta final
+con Gemini debe repetirse cuando el proveedor recupere disponibilidad.
+
+`data/evaluation/questions.json` define 24 preguntas antes de evaluar: técnica,
+biblioteca, secuencias, ambigüedad y fuera de dominio. El script mide hit@3 de
+fuente esperada, citas válidas, abstención y latencia. Sus resultados solo deben
+guardarse después de una ejecución real; no sustituyen la revisión de baile por
+instructores.
+
+Documentos de entrega:
+
+- `docs/CUMPLIMIENTO.md`: requisito → archivo → prueba → evidencia.
+- `docs/REPORTE_ACADEMICO.md`: reporte breve solicitado.
+- `docs/GUIA_DEFENSA.md`: recorrido de una consulta y explicación de módulos.
+- `docs/REVISION_SUBTITULOS.md`: calidad y límites del material.
+
+### Limitaciones y evidencia pendiente
+
+- Los subtítulos automáticos siguen pendientes de cotejo integral con audio.
+- La clase avanzada retenida no se usa para responder.
+- No se implementó el validador opcional de secuencias: faltan transiciones
+  confirmadas y no se inventaron aristas por intuición.
+- Las capturas requeridas deben tomarse durante una ejecución real con la clave
+  del evaluador: Streamlit con citas/scores, la misma pregunta en `/docs` y una
+  pregunta fuera de dominio con respuesta general sin citas.

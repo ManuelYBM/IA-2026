@@ -30,6 +30,11 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def text_digest(path):
+    text = path.read_text(encoding="utf-8").replace("\r\n", "\n").replace("\r", "\n")
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
 def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -191,14 +196,14 @@ def main():
         video_id = doc["youtube_id"]
         json_path, md_path = CORPUS / f"{video_id}.json", CORPUS / f"{video_id}.md"
         write_json(json_path, doc)
-        md_path.write_text(render_markdown(doc), encoding="utf-8")
+        md_path.write_bytes(render_markdown(doc).encode("utf-8"))
         write_json(REVIEW / f"{video_id}.json", review)
         words = sum(len(b["text"].split()) for b in doc["blocks"])
         counts.update(r["category"] for r in review["excluded_segments"])
         documents.append({
             "youtube_id": video_id, "title": doc["title"],
-            "json_path": str(json_path.relative_to(ROOT)), "json_sha256": digest(json_path),
-            "markdown_path": str(md_path.relative_to(ROOT)), "markdown_sha256": digest(md_path),
+            "json_path": json_path.relative_to(ROOT).as_posix(), "json_sha256": digest(json_path),
+            "markdown_path": md_path.relative_to(ROOT).as_posix(), "markdown_sha256": digest(md_path),
             "retrieval_eligible": doc["retrieval_eligible"],
             "source_segments": source_segments,
             "retained_segments": sum(len(b["segment_indices"]) for b in doc["blocks"]),
@@ -207,7 +212,7 @@ def main():
         })
     manifest = {
         "schema_version": 1,
-        "rules_path": str(rules_path.relative_to(ROOT)), "rules_sha256": digest(rules_path),
+        "rules_path": rules_path.relative_to(ROOT).as_posix(), "rules_sha256": text_digest(rules_path),
         "summary": {
             "documents_prepared": len(documents),
             "documents_with_retrievable_text": sum(d["retrieval_eligible"] for d in documents),

@@ -14,6 +14,7 @@ from fastapi.testclient import TestClient
 from app.chunk import ChunkConfig, chunk_document
 from app.embed import GoogleEmbedder
 from app.errors import ServiceError
+from app.generate import ABSTENTION, GeneratedAnswer, GenerationRouter, GoogleGenerator, OpenAIGenerator
 from app.main import create_app
 from app.settings import Settings
 from app.store import VectorStore
@@ -41,6 +42,35 @@ class SyntheticEmbedder:
     def question(self, _):
         self.question_calls += 1
         return [1.0] + [0.0] * 767
+
+    def close(self):
+        pass
+
+
+class SyntheticGenerator:
+    def __init__(self):
+        self.calls = []
+
+    def answer(self, question, citations, profile):
+        self.calls.append((question, citations, profile))
+        return {
+            "answer": "Practica con la explicación recuperada [1].",
+            "abstained": False,
+            "cited_indices": [1],
+            "generation_model": "synthetic-generator",
+            "generation_mode": "grounded",
+        }
+
+    def answer_general(self, question, profile):
+        self.calls.append((question, [], profile))
+        return {
+            "answer": "Respuesta general sintética.",
+            "abstained": False,
+            "cited_indices": [],
+            "generation_model": "synthetic-generator",
+            "generation_provider": "synthetic",
+            "generation_mode": "general",
+        }
 
     def close(self):
         pass
@@ -93,12 +123,121 @@ def test_adapter_sanitizes_network_error(monkeypatch):
 
 def test_settings_load_only_project_env_and_hide_key_in_repr(tmp_path, monkeypatch):
     monkeypatch.delenv("GOOGLE_API_KEY", raising=False)
-    (tmp_path / ".env").write_text("GOOGLE_API_KEY=synthetic-test-key\nEMBEDDING_DIMENSIONS=768\n")
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    (tmp_path / ".env").write_text(
+        "GOOGLE_API_KEY=synthetic-test-key\nOPENAI_API_KEY=synthetic-openai-key\n"
+        "EMBEDDING_DIMENSIONS=768\n"
+    )
     settings = Settings.load(tmp_path)
     assert settings.google_api_key == "synthetic-test-key"
+    assert settings.openai_api_key == "synthetic-openai-key"
     assert "synthetic-test-key" not in repr(settings)
+    assert "synthetic-openai-key" not in repr(settings)
     monkeypatch.setenv("GOOGLE_API_KEY", "environment-test-key")
     assert Settings.load(tmp_path).google_api_key == "environment-test-key"
+
+
+def test_google_generator_validates_structured_citations(monkeypatch):
+    response = SimpleNamespace(text=json.dumps({
+        "answer": "El texto recuperado explica el básico [1].",
+        "abstained": False,
+        "cited_indices": [1],
+    }))
+    calls = []
+    client = SimpleNamespace(models=SimpleNamespace(
+        get=lambda **_: SimpleNamespace(supported_actions=["generateContent"]),
+        generate_content=lambda **kwargs: calls.append(kwargs) or response,
+    ), close=lambda: None)
+    monkeypatch.setattr("app.generate.genai.Client", lambda **_: client)
+    generator = GoogleGenerator(Settings(google_api_key="synthetic-test-key"))
+    result = generator.answer("¿Cómo practico?", [{
+        "title": "Clase", "source_url": "https://example.test", "text": "Haz el básico.",
+    }], {"nivel": "Básico"})
+    assert result["cited_indices"] == [1] and result["abstained"] is False
+    assert calls[0]["model"] == "gemini-3.5-flash-lite"
+    assert "Evidencia: Haz el básico." in calls[0]["contents"]
+
+
+def test_google_generator_rejects_unknown_or_missing_markers(monkeypatch):
+    response = SimpleNamespace(text=json.dumps({
+        "answer": "Respuesta con una cita inexistente [2].",
+        "abstained": False,
+        "cited_indices": [2],
+    }))
+    client = SimpleNamespace(models=SimpleNamespace(
+        get=lambda **_: SimpleNamespace(supported_actions=["generateContent"]),
+        generate_content=lambda **_: response,
+    ), close=lambda: None)
+    monkeypatch.setattr("app.generate.genai.Client", lambda **_: client)
+    generator = GoogleGenerator(Settings(google_api_key="synthetic-test-key"))
+    with pytest.raises(ServiceError) as captured:
+        generator.answer("pregunta", [{
+            "title": "Clase", "source_url": "https://example.test", "text": "evidencia",
+        }])
+    assert captured.value.code == "invalid_generation"
+
+
+def test_openai_generator_uses_responses_structured_output(monkeypatch):
+    calls = []
+    parsed = GeneratedAnswer(
+        answer="Practica con el fragmento recuperado [1].",
+        abstained=False,
+        cited_indices=[1],
+    )
+    client = SimpleNamespace(
+        responses=SimpleNamespace(
+            parse=lambda **kwargs: calls.append(kwargs) or SimpleNamespace(output_parsed=parsed),
+        ),
+        close=lambda: None,
+    )
+    monkeypatch.setattr("app.generate.OpenAI", lambda **_: client)
+    generator = OpenAIGenerator(Settings(
+        openai_api_key="synthetic-openai-key",
+        openai_generation_model="gpt-6.2-sol",
+    ))
+    result = generator.answer("¿Cómo practico?", [{
+        "title": "Clase", "source_url": "https://example.test", "text": "Practica despacio.",
+    }], {"nivel": "Básico"})
+    assert result["generation_provider"] == "openai"
+    assert result["generation_model"] == "gpt-6.2-sol"
+    assert calls[0]["text_format"] is GeneratedAnswer
+    assert calls[0]["reasoning"] == {"effort": "low"}
+    assert calls[0]["store"] is False
+
+
+def test_generation_router_falls_back_only_for_temporary_google_failure(monkeypatch):
+    calls = []
+
+    class UnavailableGoogle:
+        def __init__(self, _):
+            pass
+
+        def answer(self, *_):
+            calls.append("google")
+            raise ServiceError("google_unavailable", "saturado", 503)
+
+        def close(self):
+            pass
+
+    class WorkingOpenAI:
+        def __init__(self, _):
+            pass
+
+        def answer(self, *_):
+            calls.append("openai")
+            return {"answer": "respuesta [1]", "abstained": False, "cited_indices": [1]}
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr("app.generate.GoogleGenerator", UnavailableGoogle)
+    monkeypatch.setattr("app.generate.OpenAIGenerator", WorkingOpenAI)
+    router = GenerationRouter(Settings(
+        google_api_key="google-key", openai_api_key="openai-key",
+        generation_provider="auto",
+    ))
+    assert router.answer("pregunta", [{}])["answer"] == "respuesta [1]"
+    assert calls == ["google", "openai"]
 
 
 def test_missing_key_has_clear_error_and_empty_index_is_queryable(prepared_root, monkeypatch):
@@ -153,6 +292,87 @@ def test_ingest_reuses_vectors_and_search_returns_original_metadata(prepared_roo
     assert body["citations"][0]["youtube_id"] == "abcdefghijk"
     assert body["citations"][0]["timing_precision"] == "paragraph"
     assert client.post("/search", json={"question": "x", "youtube_id": "0123456789_"}).status_code == 409
+
+
+def test_query_generates_answer_with_validated_citations_and_profile(prepared_root):
+    embedder = SyntheticEmbedder()
+    generator = SyntheticGenerator()
+    client = TestClient(create_app(
+        prepared_root,
+        embedder_factory=lambda _: embedder,
+        generator_factory=lambda _: generator,
+    ))
+    client.post("/ingest", json={"min_chunk_words": 1}).raise_for_status()
+    response = client.post("/query", json={
+        "question": "¿Cómo practico el básico?", "dance": "Salsa",
+        "level": "Básico", "purpose": "Social",
+    })
+    assert response.status_code == 200
+    body = response.json()
+    assert body["answer"].endswith("[1].") and body["abstained"] is False
+    assert body["generation_performed"] is True
+    assert body["citations"][0]["citation_index"] == 1
+    assert body["citations"][0]["used_in_answer"] is True
+    assert generator.calls[0][2]["baile"] == "Salsa"
+
+
+def test_query_falls_back_to_general_when_grounded_output_is_invalid(prepared_root):
+    class InvalidGroundedGenerator(SyntheticGenerator):
+        def answer(self, question, citations, profile):
+            raise ServiceError("invalid_generation", "Citas no válidas.", 502)
+
+    generator = InvalidGroundedGenerator()
+    client = TestClient(create_app(
+        prepared_root,
+        embedder_factory=lambda _: SyntheticEmbedder(),
+        generator_factory=lambda _: generator,
+    ))
+    client.post("/ingest", json={"min_chunk_words": 1}).raise_for_status()
+    body = client.post("/query", json={"question": "Hola"}).json()
+    assert body["answer"] == "Respuesta general sintética."
+    assert body["generation_mode"] == "general" and body["abstained"] is False
+    assert not any(citation["used_in_answer"] for citation in body["citations"])
+
+
+def test_query_uses_general_answer_when_retrieval_score_is_low(prepared_root):
+    class LowScoreEmbedder(SyntheticEmbedder):
+        def question(self, _):
+            self.question_calls += 1
+            return [0.0, 1.0] + [0.0] * 766
+
+    embedder = LowScoreEmbedder()
+    generator = SyntheticGenerator()
+    client = TestClient(create_app(
+        prepared_root,
+        embedder_factory=lambda _: embedder,
+        generator_factory=lambda _: generator,
+    ))
+    client.post("/ingest", json={"min_chunk_words": 1}).raise_for_status()
+    body = client.post("/query", json={"question": "¿Cuál es la capital de Japón?"}).json()
+    assert body["answer"] == "Respuesta general sintética."
+    assert body["abstained"] is False and body["generation_mode"] == "general"
+    assert body["generation_performed"] is True and len(generator.calls) == 1
+
+
+def test_multipart_upload_is_extracted_indexed_and_queryable(prepared_root):
+    embedder = SyntheticEmbedder()
+    generator = SyntheticGenerator()
+    client = TestClient(create_app(
+        prepared_root,
+        embedder_factory=lambda _: embedder,
+        generator_factory=lambda _: generator,
+    ))
+    text = " ".join(["contenido autorizado sobre salsa"] * 20)
+    response = client.post(
+        "/ingest",
+        files=[("files", ("apuntes.md", text.encode(), "text/markdown"))],
+        data={"chunk_words": "50", "overlap_words": "10", "min_chunk_words": "1"},
+    )
+    assert response.status_code == 200
+    assert response.json()["documents_indexed"] == 1
+    body = client.post("/query", json={"question": "¿Qué dicen los apuntes?"}).json()
+    assert body["citations"][0]["source"] == "apuntes.md"
+    assert body["generation_performed"] is True
 
 
 def test_failed_ingest_preserves_old_index_and_resumes_missing_batches(prepared_root):

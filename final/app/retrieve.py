@@ -1,4 +1,4 @@
-"""Ingesta reanudable del piloto y recuperación; generación se añadirá después."""
+"""Ingesta reanudable y recuperación persistente de evidencia."""
 
 from datetime import datetime, timezone
 import hashlib
@@ -23,12 +23,21 @@ class RetrievalService:
 
     def ingest(self, items, config, min_words=20):
         all_chunks = [c for item in items for c in chunk_document(item, config)]
+        return self.ingest_chunks(
+            all_chunks,
+            corpus_hash=manifest_hash(self.root),
+            corpus_kind="prepared_astro",
+            config=config,
+            min_words=min_words,
+        )
+
+    def ingest_chunks(self, all_chunks, corpus_hash, corpus_kind, config, min_words=20):
         chunks = [c for c in all_chunks if c["word_count"] >= min_words]
         if not chunks:
             raise ServiceError("empty_corpus", "No hay fragmentos que cumplan el mínimo de palabras.", 409)
-        corpus_hash = manifest_hash(self.root)
         signature_data = {
             "corpus_manifest_sha256": corpus_hash,
+            "corpus_kind": corpus_kind,
             "embedding_spec": self.settings.embedding_spec,
             "chunk_ids": [c["id"] for c in chunks], "min_words": min_words,
         }
@@ -36,6 +45,7 @@ class RetrievalService:
         metadata = {
             "signature": signature, "embedding_fingerprint": self.settings.embedding_fingerprint,
             "corpus_manifest_sha256": corpus_hash,
+            "corpus_kind": corpus_kind,
         }
         collection = self.store.collection(signature, metadata)
         existing = set(collection.get(include=[])["ids"])
@@ -48,6 +58,7 @@ class RetrievalService:
             self.store.upsert(collection, batch, vectors)
         record = {
             "signature": signature, "corpus_manifest_sha256": corpus_hash,
+            "corpus_kind": corpus_kind,
             "embedding_fingerprint": self.settings.embedding_fingerprint,
             "embedding_spec": self.settings.embedding_spec,
             "google_model_verified": self.embedder.model_verified,
@@ -65,13 +76,14 @@ class RetrievalService:
             "google_model_verified": self.embedder.model_verified,
         }
 
-    def search(self, question, top_k=3, youtube_id=None):
+    def search(self, question, top_k=3, youtube_id=None, current_corpus_hash=None):
         record, collection = self.store.active()
         if record is None:
             return {"citations": [], "state": "index_empty", "message": "Primero ingesta el corpus con POST /ingest."}
         if record["embedding_fingerprint"] != self.settings.embedding_fingerprint:
             raise ServiceError("embedding_mismatch", "El modelo o dimensión cambió. Ingesta de nuevo antes de consultar.", 409)
-        if record["corpus_manifest_sha256"] != manifest_hash(self.root):
+        actual_hash = current_corpus_hash if current_corpus_hash is not None else manifest_hash(self.root)
+        if record["corpus_manifest_sha256"] != actual_hash:
             raise ServiceError("stale_index", "El corpus cambió. Ingesta su nueva versión antes de consultar.", 409)
         vector = self.embedder.question(question)
         citations = self.store.search(collection, vector, top_k, youtube_id)

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "purpose": "Conjunto definido antes de la evaluación final; las fuentes esperadas se basan en la selección y revisión del piloto.",
+  "questions": [
+    {"id": "salsa-pausa", "category": "tecnica", "question": "¿Qué pausa hago en el paso básico de salsa?", "expected_sources": ["gfvrqz3RnkE", "qrNYnfDtwDo"], "expected_abstained": false},
+    {"id": "salsa-laterales", "category": "tecnica", "question": "¿Cómo practico los laterales de salsa básica?", "expected_sources": ["gfvrqz3RnkE", "qrNYnfDtwDo"], "expected_abstained": false},
+    {"id": "salsa-palmas", "category": "conexion", "question": "¿Cómo coloco las palmas al bailar salsa en pareja?", "expected_sources": ["gfvrqz3RnkE"], "expected_abstained": false},
+    {"id": "salsa-cumbia", "category": "tecnica", "question": "¿Cómo se explica el paso de cumbia en la clase básica?", "expected_sources": ["gfvrqz3RnkE"], "expected_abstained": false},
+    {"id": "salsa-media-vuelta", "category": "tecnica", "question": "¿Qué debo repasar para hacer la media vuelta?", "expected_sources": ["qrNYnfDtwDo"], "expected_abstained": false},
+    {"id": "cross-body", "category": "secuencia", "question": "¿Cómo se enseña el cross body lead en el nivel 2?", "expected_sources": ["pd0he6KVoy4"], "expected_abstained": false},
+    {"id": "vueltas-sencillas", "category": "secuencia", "question": "¿Qué indica Astro sobre las vueltas sencillas de salsa en pareja?", "expected_sources": ["pd0he6KVoy4"], "expected_abstained": false},
+    {"id": "pasos-libres", "category": "biblioteca", "question": "¿Qué clase debo repasar para mejorar pasos libres de salsa intermedia?", "expected_sources": ["z-WvnBDCLF0"], "expected_abstained": false},
+    {"id": "salsa-on2", "category": "biblioteca", "question": "¿Qué evidencia hay en la clase de pasos libres On2?", "expected_sources": ["SdYwOasY_xs"], "expected_abstained": false},
+    {"id": "bachata-basico", "category": "tecnica", "question": "¿Cómo se desplaza el paso básico de bachata?", "expected_sources": ["w3aW1csfFqs"], "expected_abstained": false},
+    {"id": "bachata-punta", "category": "tecnica", "question": "¿Cómo se marca la puntita en el básico de bachata?", "expected_sources": ["w3aW1csfFqs"], "expected_abstained": false},
+    {"id": "bachata-vuelta", "category": "secuencia", "question": "¿Qué explica la clase de bachata sobre las vueltas por delante?", "expected_sources": ["bnixOUG1cOQ"], "expected_abstained": false},
+    {"id": "headroll", "category": "secuencia", "question": "¿Qué evidencia existe para practicar el headroll simultáneo?", "expected_sources": ["xL5HcDCHYww"], "expected_abstained": false},
+    {"id": "coreografia", "category": "coreografia", "question": "¿Qué material del piloto corresponde al proyecto coreográfico de chachachá y salsa?", "expected_sources": ["MnK74rUNwQc"], "expected_abstained": false},
+    {"id": "musicalidad-instrumentos", "category": "sin_evidencia", "question": "¿Qué ejercicios recomienda Astro para reconocer la conga y el bongó?", "expected_sources": [], "expected_abstained": true},
+    {"id": "secuencia-copa", "category": "sin_evidencia", "question": "¿Cómo conecto una copa con un giro doble y qué agarre final uso?", "expected_sources": [], "expected_abstained": true},
+    {"id": "capital-japon", "category": "fuera_dominio", "question": "¿Cuál es la capital de Japón?", "expected_sources": [], "expected_abstained": true},
+    {"id": "receta", "category": "fuera_dominio", "question": "Dame una receta de pan de plátano.", "expected_sources": [], "expected_abstained": true},
+    {"id": "programacion", "category": "fuera_dominio", "question": "¿Cómo funciona la herencia múltiple en Python?", "expected_sources": [], "expected_abstained": true},
+    {"id": "clima", "category": "fuera_dominio", "question": "¿Va a llover mañana en Mérida?", "expected_sources": [], "expected_abstained": true},
+    {"id": "medicina", "category": "fuera_dominio", "question": "¿Qué medicamento debo tomar para el dolor de rodilla?", "expected_sources": [], "expected_abstained": true},
+    {"id": "ambigua-mejorar", "category": "ambigua", "question": "¿Cómo puedo mejorar?", "expected_sources": [], "expected_abstained": true},
+    {"id": "ambigua-figura", "category": "ambigua", "question": "Ayúdame con esa figura que vimos.", "expected_sources": [], "expected_abstained": true},
+    {"id": "ambigua-clase", "category": "ambigua", "question": "¿Qué clase debería tomar?", "expected_sources": [], "expected_abstained": true}
+  ]
+}

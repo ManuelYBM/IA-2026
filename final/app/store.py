@@ -41,7 +41,7 @@ class VectorStore:
             if collection.count() != record["chunks"]:
                 raise ValueError("Índice incompleto.")
             if any(collection.metadata.get(key) != record.get(key) for key in
-                   ("signature", "embedding_fingerprint", "corpus_manifest_sha256")):
+                   ("signature", "embedding_fingerprint", "corpus_manifest_sha256", "corpus_kind")):
                 raise ValueError("Firma inconsistente.")
             if collection.configuration["hnsw"]["space"] != "cosine":
                 raise ValueError("La métrica del índice cambió.")
