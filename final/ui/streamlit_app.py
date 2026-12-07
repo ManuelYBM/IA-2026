@@ -86,8 +86,10 @@ with chat_tab:
             st.markdown(message["content"])
             if message.get("error"):
                 st.caption("No se pudo completar esta respuesta. Puedes intentarlo otra vez.")
+            elif message.get("abstained"):
+                st.caption("Sin evidencia suficiente en el corpus; Astro no usó conocimiento externo.")
             elif message.get("provider"):
-                mode = "documentos y citas" if message.get("mode") == "grounded" else "respuesta general"
+                mode = "documentos y citas"
                 latency = f" · {message['latency']:.1f} s" if message.get("latency") is not None else ""
                 st.caption(
                     f"{mode} · {message['provider']} · {message.get('model', 'modelo no informado')}"
@@ -98,6 +100,8 @@ with chat_tab:
                          f"score {citation['score']:.3f}")
                 with st.expander(label):
                     st.markdown(f"<div class='source-card'>{citation['text']}</div>", unsafe_allow_html=True)
+                    if citation.get("review_status") == "catalog_metadata_only":
+                        st.warning("Esta fuente solo confirma título, colección y enlace; no contiene instrucciones técnicas.")
                     if citation.get("source_url", "").startswith("http"):
                         st.link_button("Abrir fuente", citation["source_url"])
                     st.caption(f"Origen: {citation['source']} · El score coseno no es una probabilidad.")
@@ -127,6 +131,7 @@ with chat_tab:
                     "provider": result.get("generation_provider"),
                     "model": result.get("generation_model"),
                     "mode": result.get("generation_mode"),
+                    "abstained": result.get("abstained", False),
                     "latency": time.perf_counter() - started,
                 }
             except RuntimeError as exc:

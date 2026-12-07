@@ -148,15 +148,74 @@ def prepare_document(record, rows, rules):
     return document, review
 
 
+def prepare_catalog_document(choice, catalog_record):
+    """Crea evidencia limitada y honesta cuando YouTube no entrega subtítulos."""
+    video_id = choice["youtube_id"]
+    title = catalog_record["title"]
+    collections = catalog_record["collections"]
+    collection_text = ", ".join(collections) or "sin colección declarada"
+    text = (
+        f"Clase del catálogo Astro titulada «{title}». "
+        f"Aparece en las colecciones: {collection_text}. "
+        f"Motivo de selección: {choice['reason']} "
+        "No hay transcripción disponible para esta clase; este registro permite "
+        "localizar el video por su tema declarado, pero no contiene ni respalda "
+        "instrucciones técnicas de baile."
+    )
+    block = {
+        "id": f"youtube:{video_id}:catalog-metadata",
+        "segment_indices": [0],
+        "start_seconds": 0,
+        "end_seconds": 0,
+        "source_url": catalog_record["url"],
+        "text": text,
+        "review_status": "catalog_metadata_only",
+    }
+    document = {
+        "schema_version": 1,
+        "id": f"youtube:{video_id}",
+        "youtube_id": video_id,
+        "title": title,
+        "youtube_title": title,
+        "source_url": catalog_record["url"],
+        "collections": collections,
+        "catalog_labels": catalog_labels({
+            "collections": collections, "catalog_title": title,
+        }),
+        "language": "es",
+        "material_type": "catalog_metadata",
+        "review_status": "catalog_metadata_only",
+        "redistribution_status": "catalog_metadata",
+        "retrieval_eligible": True,
+        "hold_reason": None,
+        "blocks": [block],
+    }
+    review = {
+        "youtube_id": video_id,
+        "excluded_segments": [],
+        "marker_changes": [],
+        "limitations": (
+            "Solo contiene metadatos del catálogo. No debe usarse para responder "
+            "cómo ejecutar movimientos ni para atribuir explicaciones al instructor."
+        ),
+    }
+    return document, review
+
+
 def render_markdown(doc):
-    parts = [
-        f"# {doc['title']}",
-        f"Video: {doc['source_url']}",
-        f"Colecciones: {', '.join(doc['collections'])}",
-        f"Título en YouTube: {doc['youtube_title'] or 'no registrado'}",
-        "Fuente: subtítulos automáticos en español. Cotejo con audio pendiente.",
-        "Los párrafos conservan el texto, salvo espacios y marcadores no verbales; no son instrucciones validadas por un instructor.",
-    ]
+    parts = [f"# {doc['title']}", f"Video: {doc['source_url']}",
+             f"Colecciones: {', '.join(doc['collections'])}",
+             f"Título en YouTube: {doc['youtube_title'] or 'no registrado'}"]
+    if doc["material_type"] == "catalog_metadata":
+        parts.extend([
+            "Fuente: metadatos del catálogo Astro; subtítulos no disponibles.",
+            "Este documento permite localizar la clase, pero no respalda instrucciones técnicas.",
+        ])
+    else:
+        parts.extend([
+            "Fuente: subtítulos automáticos en español. Cotejo con audio pendiente.",
+            "Los párrafos conservan el texto, salvo espacios y marcadores no verbales; no son instrucciones validadas por un instructor.",
+        ])
     if doc["hold_reason"]:
         parts.append(f"Documento en revisión, fuera de recuperación: {doc['hold_reason']}")
     else:
@@ -175,6 +234,11 @@ def main():
     if rules["max_paragraph_words"] <= 0 or rules["paragraph_gap_seconds"] < 0:
         raise ValueError("Parámetros de párrafo inválidos.")
     downloads = read_json(PILOT / "transcription_results.json")["results"]
+    selections = read_json(PILOT / "selection.json")["videos"]
+    catalog = {record["youtube_id"]: record for record in read_json(ROOT / "data/catalog/videos.json")}
+    downloaded_ids = {
+        record["youtube_id"] for record in downloads if record["status"] == "downloaded"
+    }
     prepared = []
     # Validar y preparar todas las entradas antes de modificar las salidas.
     for record in downloads:
@@ -188,6 +252,14 @@ def main():
         rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
         document, review = prepare_document(record, rows, rules)
         prepared.append((document, review, len(rows)))
+    for choice in selections:
+        video_id = choice["youtube_id"]
+        if video_id in downloaded_ids:
+            continue
+        if video_id not in catalog:
+            raise ValueError(f"El video seleccionado no existe en el catálogo: {video_id}")
+        document, review = prepare_catalog_document(choice, catalog[video_id])
+        prepared.append((document, review, 1))
     CORPUS.mkdir(parents=True, exist_ok=True)
     REVIEW.mkdir(parents=True, exist_ok=True)
     documents = []
@@ -217,6 +289,9 @@ def main():
             "documents_prepared": len(documents),
             "documents_with_retrievable_text": sum(d["retrieval_eligible"] for d in documents),
             "documents_on_hold": sum(not d["retrieval_eligible"] for d in documents),
+            "documents_metadata_only": sum(
+                doc["material_type"] == "catalog_metadata" for doc, _, _ in prepared
+            ),
             "source_segments": sum(d["source_segments"] for d in documents),
             "retained_segments": sum(d["retained_segments"] for d in documents),
             "excluded_segments_by_category": dict(counts),

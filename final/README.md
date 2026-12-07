@@ -1,17 +1,18 @@
 # Astro AI — Proyecto final de Inteligencia Artificial
 
-Asistente RAG completo sobre clases de Astro. Importa el catálogo, prepara un
-piloto de 10 clases a partir de subtítulos con tiempos, indexa 9 documentos
-elegibles con embeddings de Google AI y ChromaDB, recupera evidencia y pide a
-Gemini una respuesta en español con citas verificadas. Si el corpus no cubre la
-consulta, Gemini responde en modo general sin citas. Incluye API FastAPI,
+Asistente RAG completo sobre clases de Astro. Importa el catálogo y prepara un
+piloto de 60 videos: 10 con subtítulos y 50 con metadatos de catálogo claramente
+limitados. Indexa 59 documentos elegibles con embeddings de Google AI y
+ChromaDB, recupera evidencia y pide a Gemini una respuesta en español con citas
+verificadas. Si el corpus no cubre la consulta, el sistema se abstiene sin usar
+conocimiento externo. Incluye API FastAPI,
 interfaz Streamlit, carga de TXT/Markdown/PDF, evaluación, reporte y
 guía de defensa. Una clase permanece en revisión y fuera de recuperación.
 
 El cotejo completo de subtítulos con audio y la validación técnica por
 instructores siguen pendientes y se muestran como limitaciones, no como
-resultados completados. La integración real previa verificó 70 fragmentos con
-Google; la generación final debe repetirse con la clave local del evaluador.
+resultados completados. La integración real verificó 120 fragmentos con Google,
+una respuesta citada y una abstención fuera de dominio.
 
 ## Fuentes de referencia
 
@@ -203,8 +204,10 @@ las reglas, no inventar una transcripción corregida.
 
 Resultado de esta preparación:
 
-- 10 documentos preparados: 9 con texto para recuperación y 1 en revisión.
-- 178 párrafos y 11,468 ocurrencias de palabras de los segmentos retenidos.
+- 60 documentos preparados: 59 recuperables y 1 en revisión.
+- 10 videos tienen subtítulos; 50 usan solo título, colección, enlace y una
+  advertencia explícita de que no respaldan instrucciones técnicas.
+- 228 párrafos y 14,362 ocurrencias de palabras en total.
 - De los 1,782 segmentos originales, se retienen 1,651 y se apartan 131:
   87 solo no verbales o vacíos, 3 dudosos, 5 posibles promociones y los 36
   de la clase avanzada.
@@ -430,7 +433,7 @@ flowchart TB
         UPLOAD[TXT / Markdown / PDF] --> DOCS
         DOCS --> CHUNK[Chunking<br/>300 palabras + solape]
         CHUNK --> EMB_DOC[Google AI<br/>embeddings de documentos]
-        EMB_DOC --> VECTOR[(ChromaDB persistente<br/>70 fragmentos)]
+        EMB_DOC --> VECTOR[(ChromaDB persistente<br/>120 fragmentos)]
     end
 
     API -->|POST /ingest| DOCS
@@ -439,16 +442,16 @@ flowchart TB
     VECTOR -->|Top-k, texto, metadatos y score| DECISION{¿La evidencia<br/>cubre la pregunta?}
 
     DECISION -->|Sí| RAG[Prompt RAG<br/>pregunta + fragmentos numerados]
-    DECISION -->|No| GENERAL[Prompt general<br/>sin atribución al corpus]
+    DECISION -->|No| ABSTAIN[Abstención explícita<br/>sin llamar al generador]
     RAG --> ROUTER[Router de generación]
-    GENERAL --> ROUTER
 
     ROUTER -->|Principal| GEMINI[Gemini<br/>gemini-3.5-flash-lite]
     ROUTER -.->|Respaldo opcional| OPENAI[OpenAI Responses API]
     GEMINI --> VALIDATE[Salida estructurada<br/>y validación de citas]
     OPENAI --> VALIDATE
     VALIDATE -->|Modo grounded: citas válidas| API
-    VALIDATE -->|Modo general: sin citas| API
+    VALIDATE -->|Contexto insuficiente| ABSTAIN
+    ABSTAIN --> API
 ```
 
 RAG no reentrena Gemini. El conocimiento permanece en documentos y vectores
@@ -485,15 +488,15 @@ EMBEDDING_MODEL=gemini-embedding-001
 EMBEDDING_DIMENSIONS=768
 GENERATION_MODEL=gemini-3.5-flash-lite
 MIN_RELEVANCE_SCORE=0.65
-GENERATION_PROVIDER=auto
+GENERATION_PROVIDER=google
 OPENAI_API_KEY=
 OPENAI_GENERATION_MODEL=gpt-6.2-sol
 ```
 
 `.env`, `chroma/`, transcripciones y cargas locales están excluidos de Git.
-Con `GENERATION_PROVIDER=auto`, Gemini permanece como proveedor principal para
-cumplir el enunciado; si Google devuelve indisponibilidad temporal, OpenAI se
-usa como respaldo cuando su clave está configurada. Los valores `google` y
+Con `GENERATION_PROVIDER=google`, la ruta académica usa exclusivamente Gemini.
+El valor `auto` mantiene Gemini como proveedor principal y solo intenta OpenAI
+si Google devuelve indisponibilidad temporal; los valores `google` y
 `openai` fuerzan un proveedor. Cada respuesta informa `generation_provider` y
 `generation_model`, por lo que el respaldo nunca se presenta como Gemini.
 La API consulta `/models` para ver qué modelos permite la cuenta. Si Google
@@ -551,12 +554,13 @@ Cada evidencia recibe `citation_index`; `used_in_answer` indica cuáles citó el
 modelo generativo. La API rechaza una salida que cite índices inexistentes o que
 omita las marcas `[n]` declaradas. Ambos proveedores usan salida estructurada.
 
-La consulta funciona en dos modos. Si la evidencia supera el umbral y cubre la
-pregunta, la respuesta queda anclada al corpus y usa citas `[n]`. Si el score es
-bajo, la evidencia no cubre la pregunta o la salida documental no puede validar
-sus citas, Gemini responde con conocimiento general, sin atribuirlo al corpus y
-sin mostrar fragmentos irrelevantes. Una falla de clave, cuota, red o modelo
-sigue siendo un error separado.
+La consulta funciona con una política RAG estricta. Si la evidencia supera el
+umbral y cubre la pregunta, la respuesta queda anclada al corpus y usa citas
+`[n]`. Si el score es bajo, la evidencia no cubre la pregunta o la salida no
+puede validar sus citas, responde «No tengo evidencia suficiente en el corpus
+de Astro para responder esa pregunta». Nunca completa con conocimiento
+paramétrico. Una falla de clave, cuota, red o modelo sigue siendo un error
+separado.
 
 ### Pruebas y evaluación
 
@@ -565,19 +569,17 @@ python -m pytest -q --junitxml=evidencias/fase_final_pruebas.xml
 python scripts/evaluate_rag.py --output evidencias/evaluacion_final.json
 ```
 
-La suite final ejecutó **38 pruebas** con éxito. Usa ChromaDB real y proveedores
+La suite final ejecutó **39 pruebas** con éxito. Usa ChromaDB real y proveedores
 Google simulados de forma explícita en las pruebas automatizadas. La ejecución
 del 7 de diciembre de 2026 verificó por HTTP Uvicorn, `/docs`, `/query` con
 índice vacío y Streamlit; está en `evidencias/fase_final_api.json`. No había
 `GOOGLE_API_KEY`, por lo que no se declara una integración final de generación.
 
-Una ejecución posterior con clave válida verificó los dos modelos, generó los
-70 embeddings, reabrió el índice desde procesos nuevos y calibró el umbral con
-3 preguntas del dominio y 5 ajenas. Está registrada en
-`evidencias/fase_final_google.json`. Google respondió 503 por alta demanda al
-probar generación con varios modelos; el adaptador reintenta cuatro veces y
-devuelve `google_unavailable` sin confundirlo con abstención. La respuesta final
-con Gemini debe repetirse cuando el proveedor recupere disponibilidad.
+Una ejecución posterior con clave válida generó y activó 120 embeddings para 59
+documentos. La pregunta «¿Cuál es la capital de Japón?» obtuvo score 0.533 y se
+abstuvo sin llamar al generador; una consulta sobre el básico de bachata respondió
+con tres citas, y una consulta de catálogo localizó la clase de cajita con una
+cita. La evidencia está en `evidencias/fase_final_expansion.json`.
 
 `data/evaluation/questions.json` define 24 preguntas antes de evaluar: técnica,
 biblioteca, secuencias, ambigüedad y fuera de dominio. El script mide hit@3 de
@@ -600,4 +602,4 @@ Documentos de entrega:
   confirmadas y no se inventaron aristas por intuición.
 - Las capturas requeridas deben tomarse durante una ejecución real con la clave
   del evaluador: Streamlit con citas/scores, la misma pregunta en `/docs` y una
-  pregunta fuera de dominio con respuesta general sin citas.
+  pregunta fuera de dominio con abstención explícita.

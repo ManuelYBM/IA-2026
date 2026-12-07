@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -142,3 +143,27 @@ def test_manifest_cannot_point_at_review_files(prepared_root):
     path.write_text(json.dumps(data))
     client = TestClient(create_app(prepared_root))
     assert client.post("/chunks/preview", json={}).status_code == 409
+
+
+def test_catalog_only_video_is_searchable_but_explicitly_not_technical(monkeypatch):
+    scripts = Path(__file__).resolve().parents[1] / "scripts"
+    monkeypatch.syspath_prepend(str(scripts))
+    from prepare_corpus import prepare_catalog_document
+
+    doc, review = prepare_catalog_document(
+        {"youtube_id": "abcdefghijk", "reason": "Fundamentos de bachata: cajita."},
+        {
+            "youtube_id": "abcdefghijk",
+            "title": "Fundamentos de Bachata: Cajita",
+            "url": "https://www.youtube.com/watch?v=abcdefghijk",
+            "collections": ["Bachata en Parejas Básico"],
+        },
+    )
+    validated = Document.model_validate(doc)
+    assert validated.material_type == "catalog_metadata"
+    assert validated.review_status == "catalog_metadata_only"
+    assert validated.retrieval_eligible is True
+    text = validated.blocks[0].text
+    assert "No hay transcripción disponible" in text
+    assert "no contiene ni respalda instrucciones técnicas" in text
+    assert "Solo contiene metadatos" in review["limitations"]

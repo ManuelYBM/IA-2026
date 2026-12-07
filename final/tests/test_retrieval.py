@@ -61,17 +61,6 @@ class SyntheticGenerator:
             "generation_mode": "grounded",
         }
 
-    def answer_general(self, question, profile):
-        self.calls.append((question, [], profile))
-        return {
-            "answer": "Respuesta general sintética.",
-            "abstained": False,
-            "cited_indices": [],
-            "generation_model": "synthetic-generator",
-            "generation_provider": "synthetic",
-            "generation_mode": "general",
-        }
-
     def close(self):
         pass
 
@@ -316,7 +305,7 @@ def test_query_generates_answer_with_validated_citations_and_profile(prepared_ro
     assert generator.calls[0][2]["baile"] == "Salsa"
 
 
-def test_query_falls_back_to_general_when_grounded_output_is_invalid(prepared_root):
+def test_query_abstains_when_grounded_output_is_invalid(prepared_root):
     class InvalidGroundedGenerator(SyntheticGenerator):
         def answer(self, question, citations, profile):
             raise ServiceError("invalid_generation", "Citas no válidas.", 502)
@@ -329,12 +318,12 @@ def test_query_falls_back_to_general_when_grounded_output_is_invalid(prepared_ro
     ))
     client.post("/ingest", json={"min_chunk_words": 1}).raise_for_status()
     body = client.post("/query", json={"question": "Hola"}).json()
-    assert body["answer"] == "Respuesta general sintética."
-    assert body["generation_mode"] == "general" and body["abstained"] is False
+    assert body["answer"] == ABSTENTION
+    assert body["generation_mode"] == "abstained" and body["abstained"] is True
     assert not any(citation["used_in_answer"] for citation in body["citations"])
 
 
-def test_query_uses_general_answer_when_retrieval_score_is_low(prepared_root):
+def test_query_abstains_before_generation_when_retrieval_score_is_low(prepared_root):
     class LowScoreEmbedder(SyntheticEmbedder):
         def question(self, _):
             self.question_calls += 1
@@ -349,9 +338,9 @@ def test_query_uses_general_answer_when_retrieval_score_is_low(prepared_root):
     ))
     client.post("/ingest", json={"min_chunk_words": 1}).raise_for_status()
     body = client.post("/query", json={"question": "¿Cuál es la capital de Japón?"}).json()
-    assert body["answer"] == "Respuesta general sintética."
-    assert body["abstained"] is False and body["generation_mode"] == "general"
-    assert body["generation_performed"] is True and len(generator.calls) == 1
+    assert body["answer"] == ABSTENTION
+    assert body["abstained"] is True and body["generation_mode"] == "abstained"
+    assert body["generation_performed"] is False and generator.calls == []
 
 
 def test_multipart_upload_is_extracted_indexed_and_queryable(prepared_root):

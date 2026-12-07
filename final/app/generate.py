@@ -35,13 +35,6 @@ class GeneratedAnswer(BaseModel):
         return self
 
 
-class GeneralAnswer(BaseModel):
-    """Respuesta conversacional cuando el corpus no contiene la solución."""
-
-    model_config = ConfigDict(extra="forbid")
-    answer: str = Field(min_length=1, max_length=5000)
-
-
 def _validated_payload(result, citations, model, provider):
     available = set(range(1, len(citations) + 1))
     cited = set(result.cited_indices)
@@ -59,6 +52,7 @@ def _validated_payload(result, citations, model, provider):
             "cited_indices": [],
             "generation_model": model,
             "generation_provider": provider,
+            "generation_mode": "abstained",
         }
     return {
         **result.model_dump(),
@@ -196,50 +190,6 @@ Devuelve cited_indices con los números realmente citados en answer.
             result, citations, self.settings.generation_model, "google_ai",
         )
 
-    def answer_general(self, question, profile=None):
-        """Responde normalmente, sin atribuir la respuesta al corpus."""
-        self.verify_model()
-        preferences = ", ".join(
-            f"{key}: {value}" for key, value in (profile or {}).items() if value
-        ) or "sin preferencias adicionales"
-        response = self._call(lambda: self.client.models.generate_content(
-            model=self.settings.generation_model,
-            contents=(
-                f"Pregunta del usuario: {question}\n"
-                f"Perfil opcional: {preferences}\n\n"
-                "Responde de forma útil, clara y concisa en español. Esta respuesta "
-                "es de conocimiento general: no inventes citas ni afirmes que procede "
-                "del corpus de Astro."
-            ),
-            config=types.GenerateContentConfig(
-                temperature=0.3,
-                max_output_tokens=900,
-                response_mime_type="application/json",
-                response_json_schema=GeneralAnswer.model_json_schema(),
-                system_instruction=(
-                    "Eres Astro AI. Cuando el corpus no cubre la consulta, ayudas "
-                    "con conocimiento general y reconoces la incertidumbre cuando aplique."
-                ),
-            ),
-        ))
-        try:
-            result = GeneralAnswer.model_validate_json(response.text or "")
-        except (ValidationError, ValueError, TypeError, json.JSONDecodeError) as exc:
-            raise ServiceError(
-                "invalid_generation",
-                "Gemini devolvió una respuesta general no utilizable.",
-                502,
-            ) from exc
-        return {
-            "answer": result.answer,
-            "abstained": False,
-            "cited_indices": [],
-            "generation_model": self.settings.generation_model,
-            "generation_provider": "google_ai",
-            "generation_mode": "general",
-        }
-
-
 class OpenAIGenerator:
     """Respaldo de generación mediante Responses API y Structured Outputs."""
 
@@ -330,46 +280,6 @@ class OpenAIGenerator:
             result, citations, self.settings.openai_generation_model, "openai",
         )
 
-    def answer_general(self, question, profile=None):
-        preferences = ", ".join(
-            f"{key}: {value}" for key, value in (profile or {}).items() if value
-        ) or "sin preferencias adicionales"
-        response = self._call(lambda: self.client.responses.parse(
-            model=self.settings.openai_generation_model,
-            input=[
-                {
-                    "role": "developer",
-                    "content": (
-                        "Eres Astro AI. Responde en español con conocimiento general; "
-                        "no inventes citas ni atribuyas la respuesta al corpus."
-                    ),
-                },
-                {
-                    "role": "user",
-                    "content": f"Pregunta: {question}\nPerfil opcional: {preferences}",
-                },
-            ],
-            text_format=GeneralAnswer,
-            reasoning={"effort": "low"},
-            store=False,
-        ))
-        result = response.output_parsed
-        if not isinstance(result, GeneralAnswer):
-            raise ServiceError(
-                "invalid_generation",
-                "OpenAI no devolvió una respuesta general utilizable.",
-                502,
-            )
-        return {
-            "answer": result.answer,
-            "abstained": False,
-            "cited_indices": [],
-            "generation_model": self.settings.openai_generation_model,
-            "generation_provider": "openai",
-            "generation_mode": "general",
-        }
-
-
 class GenerationRouter:
     """Selecciona proveedor y usa OpenAI solo como respaldo explícito."""
 
@@ -379,7 +289,7 @@ class GenerationRouter:
     def close(self):
         pass
 
-    def _run(self, method, question, citations=None, profile=None):
+    def answer(self, question, citations, profile=None):
         provider = self.settings.generation_provider
         if provider == "openai":
             choices = [OpenAIGenerator]
@@ -394,8 +304,6 @@ class GenerationRouter:
         for index, generator_type in enumerate(choices):
             generator = generator_type(self.settings)
             try:
-                if method == "answer_general":
-                    return generator.answer_general(question, profile)
                 return generator.answer(question, citations, profile)
             except ServiceError as exc:
                 last_error = exc
@@ -410,12 +318,6 @@ class GenerationRouter:
                 generator.close()
         raise last_error
 
-    def answer(self, question, citations, profile=None):
-        return self._run("answer", question, citations, profile)
-
-    def answer_general(self, question, profile=None):
-        return self._run("answer_general", question, profile=profile)
-
 
 def threshold_abstention(settings, citations):
     """Regla previa a Gemini: evita generar si ningún resultado supera el umbral."""
@@ -426,6 +328,7 @@ def threshold_abstention(settings, citations):
             "cited_indices": [],
             "generation_model": None,
             "generation_provider": None,
+            "generation_mode": "abstained",
             "reason": "insufficient_retrieval_score",
         }
     return None

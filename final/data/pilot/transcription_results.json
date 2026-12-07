@@ -1,9 +1,10 @@
 {
   "summary": {
-    "selected": 10,
-    "attempted_or_cached": 10,
+    "selected": 60,
+    "attempted_or_cached": 11,
     "statuses": {
-      "downloaded": 10
+      "downloaded": 10,
+      "failed": 1
     },
     "segments": 1782,
     "word_occurrences": 11847,
@@ -224,6 +225,20 @@
       "raw_sha256": "4f361e9e1f6daa0cb03cf849149ab6f96c2e33d4b3782e0f25c571e950db4127",
       "normalized_path": "data/transcripts/MnK74rUNwQc.jsonl",
       "normalized_sha256": "fb84e14ca1d6f94c40cd6b667d271765d666a5f7ece6d168dd4034ef0ea0f2c8"
+    },
+    {
+      "youtube_id": "e5LLbMNJ10k",
+      "catalog_title": "221118 01 Bachata Basico - Vuelta por detrás y head roll hombre",
+      "collections": [
+        "Bachata en Parejas Básico"
+      ],
+      "url": "https://www.youtube.com/watch?v=e5LLbMNJ10k",
+      "attempted_at_utc": "2026-12-07T18:08:17.404590+00:00",
+      "method": "youtube-transcript-api",
+      "review_status": "pending",
+      "redistribution_status": "not_verified",
+      "status": "failed",
+      "error_type": "IpBlocked"
     }
   ]
 }

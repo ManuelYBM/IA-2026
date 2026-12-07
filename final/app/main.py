@@ -19,7 +19,7 @@ from app.documents import (
 )
 from app.embed import GoogleEmbedder
 from app.errors import ServiceError
-from app.generate import GenerationRouter, threshold_abstention
+from app.generate import ABSTENTION, GenerationRouter, threshold_abstention
 from app.retrieve import RetrievalService, manifest_hash
 from app.settings import Settings
 from app.store import VectorStore
@@ -328,7 +328,7 @@ def create_app(project_root=None, embedder_factory=GoogleEmbedder, generator_fac
         with index_lock:
             return retrieve(request)
 
-    @api.post("/query", summary="Responder con el corpus o con conocimiento general")
+    @api.post("/query", summary="Responder únicamente con evidencia del corpus")
     def query(request: QueryRequest):
         with index_lock:
             result = retrieve(request)
@@ -338,23 +338,32 @@ def create_app(project_root=None, embedder_factory=GoogleEmbedder, generator_fac
                 citation["citation_index"] = index_value
                 citation["used_in_answer"] = False
             abstention = threshold_abstention(settings, citations)
+            if abstention:
+                return {
+                    **abstention, "question": request.question,
+                    "citations": citations, "generation_performed": False,
+                    "score_threshold": settings.min_relevance_score,
+                    "score_metric": "cosine_similarity",
+                    "score_is_probability": False,
+                }
             generator = generator_factory(settings)
             try:
-                if abstention:
-                    generated = generator.answer_general(request.question, request.profile)
-                else:
-                    try:
-                        generated = generator.answer(
-                            request.question, citations, request.profile,
-                        )
-                    except ServiceError as exc:
-                        if exc.code != "invalid_generation":
-                            raise
-                        generated = generator.answer_general(
-                            request.question, request.profile,
-                        )
-                    if generated.get("abstained"):
-                        generated = generator.answer_general(request.question, request.profile)
+                try:
+                    generated = generator.answer(
+                        request.question, citations, request.profile,
+                    )
+                except ServiceError as exc:
+                    if exc.code != "invalid_generation":
+                        raise
+                    generated = {
+                        "answer": ABSTENTION,
+                        "abstained": True,
+                        "cited_indices": [],
+                        "generation_model": None,
+                        "generation_provider": None,
+                        "generation_mode": "abstained",
+                        "reason": "generation_not_grounded",
+                    }
             finally:
                 generator.close()
             cited_indices = set(generated["cited_indices"])

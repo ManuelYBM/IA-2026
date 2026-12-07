@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-07",
+  "purpose": "Ampliación a 60 videos y restauración de abstención RAG estricta.",
+  "corpus": {
+    "documents_prepared": 60,
+    "documents_eligible": 59,
+    "automatic_transcripts": 10,
+    "catalog_metadata_only": 50,
+    "documents_on_hold": 1,
+    "paragraphs": 228,
+    "word_occurrences": 14362
+  },
+  "index": {
+    "provider": "google_ai",
+    "model": "gemini-embedding-001",
+    "dimensions": 768,
+    "chunks": 120,
+    "documents": 59,
+    "chunks_reused_on_resume": 112,
+    "chunks_embedded_on_resume": 8,
+    "state": "ready"
+  },
+  "youtube_caption_limit": {
+    "status": "blocked",
+    "http_status": 429,
+    "handling": "Los 50 videos nuevos se incorporaron solo con metadatos verificables del catálogo y una limitación explícita; no se inventaron transcripciones ni instrucciones técnicas."
+  },
+  "real_queries": [
+    {
+      "question": "¿Cuál es la capital de Japón?",
+      "top_score": 0.5327166318893433,
+      "abstained": true,
+      "generation_performed": false,
+      "used_citations": 0
+    },
+    {
+      "question": "¿Cómo practico el paso básico de bachata?",
+      "top_score": 0.7927530407905579,
+      "abstained": false,
+      "generation_provider": "google_ai",
+      "generation_model": "gemini-3.5-flash-lite",
+      "used_citations": 3
+    },
+    {
+      "question": "¿Qué clases del catálogo hablan de cajita en bachata?",
+      "top_score": 0.8105747699737549,
+      "abstained": false,
+      "generation_provider": "google_ai",
+      "generation_model": "gemini-3.5-flash-lite",
+      "used_citations": 1
+    }
+  ]
+}

@@ -40,7 +40,8 @@ def test_streamlit_chat_displays_reply_without_pending_rerun(monkeypatch):
             "citations": [],
             "generation_provider": "google_ai",
             "generation_model": "gemini-3.5-flash-lite",
-            "generation_mode": "general",
+            "generation_mode": "grounded",
+            "abstained": False,
         })
 
     monkeypatch.setattr(httpx, "request", fake_request)

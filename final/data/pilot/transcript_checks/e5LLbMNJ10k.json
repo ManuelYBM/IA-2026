@@ -1,0 +1,14 @@
+{
+  "youtube_id": "e5LLbMNJ10k",
+  "catalog_title": "221118 01 Bachata Basico - Vuelta por detrás y head roll hombre",
+  "collections": [
+    "Bachata en Parejas Básico"
+  ],
+  "url": "https://www.youtube.com/watch?v=e5LLbMNJ10k",
+  "attempted_at_utc": "2026-12-07T18:08:17.404590+00:00",
+  "method": "youtube-transcript-api",
+  "review_status": "pending",
+  "redistribution_status": "not_verified",
+  "status": "failed",
+  "error_type": "IpBlocked"
+}

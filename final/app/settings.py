@@ -18,7 +18,7 @@ class Settings:
     min_relevance_score: float = 0.65
     openai_api_key: str = field(default="", repr=False)
     openai_generation_model: str = "gpt-6.2-sol"
-    generation_provider: str = "auto"
+    generation_provider: str = "google"
 
     @classmethod
     def load(cls, root):
@@ -39,7 +39,7 @@ class Settings:
             raise ServiceError("unsupported_model", "Esta integración usa gemini-embedding-001. Consulta /models para verificar su disponibilidad.")
         generation_model = value("GENERATION_MODEL", "gemini-3.5-flash-lite").removeprefix("models/")
         openai_model = value("OPENAI_GENERATION_MODEL", "gpt-6.2-sol")
-        provider = value("GENERATION_PROVIDER", "auto").lower()
+        provider = value("GENERATION_PROVIDER", "google").lower()
         if provider not in ("auto", "google", "openai"):
             raise ServiceError(
                 "invalid_configuration",
