@@ -565,7 +565,7 @@ python -m pytest -q --junitxml=evidencias/fase_final_pruebas.xml
 python scripts/evaluate_rag.py --output evidencias/evaluacion_final.json
 ```
 
-La suite final ejecutó **37 pruebas** con éxito. Usa ChromaDB real y proveedores
+La suite final ejecutó **38 pruebas** con éxito. Usa ChromaDB real y proveedores
 Google simulados de forma explícita en las pruebas automatizadas. La ejecución
 del 7 de diciembre de 2026 verificó por HTTP Uvicorn, `/docs`, `/query` con
 índice vacío y Streamlit; está en `evidencias/fase_final_api.json`. No había

@@ -33,7 +33,7 @@ para redactar. ChromaDB almacena y busca vectores; no genera texto. RAG no
 reentrena Gemini: incorpora conocimiento en tiempo de consulta. Streamlit es
 solo un cliente HTTP y nunca accede directamente a Google o Chroma.
 
-La suite local ejecutó 37 pruebas: chunking, integridad, metadatos, configuración,
+La suite local ejecutó 38 pruebas: chunking, integridad, metadatos, configuración,
 errores, citas, modo general, carga de archivos y persistencia real de Chroma entre
 procesos. La integración final verificó 70 embeddings reales, reutilización
 completa del índice, tres búsquedas del dominio y cinco ajenas; el umbral 0.65

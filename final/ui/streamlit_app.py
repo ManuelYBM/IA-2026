@@ -130,7 +130,9 @@ with chat_tab:
                     }
         st.session_state.messages.append(assistant_message)
         del st.session_state.pending_question
-        st.rerun()
+        render_message(assistant_message)
+        if not assistant_message.get("error"):
+            st.toast("Respuesta lista", icon="✅")
 
     question = st.chat_input("Ejemplo: ¿Cómo practico el paso básico de bachata?")
     if question:

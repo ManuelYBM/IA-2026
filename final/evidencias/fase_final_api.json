@@ -24,6 +24,6 @@
     "recovery": "Caché local verificada y normalizada con --recover-local",
     "final": {"documents": 10, "eligible_documents": 9, "source_segments": 1782, "word_occurrences": 11468}
   },
-  "automated_tests": {"passed": 37, "failed": 0, "report": "evidencias/fase_final_pruebas.xml"},
+  "automated_tests": {"passed": 38, "failed": 0, "report": "evidencias/fase_final_pruebas.xml"},
   "limitations": "La integración final de embeddings y generación no se ejecutó porque no existe .env ni GOOGLE_API_KEY en este equipo. No se fabricaron respuestas, métricas ni capturas."
 }
