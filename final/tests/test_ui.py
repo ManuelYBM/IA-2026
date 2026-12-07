@@ -52,4 +52,5 @@ def test_streamlit_chat_displays_reply_without_pending_rerun(monkeypatch):
     assert [message["role"] for message in state["messages"]] == ["user", "assistant"]
     assert state["messages"][-1]["content"] == "Respuesta visible."
     assert "pending_question" not in state
+    assert len(app.chat_message) == 2
     assert not app.exception

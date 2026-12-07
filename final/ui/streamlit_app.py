@@ -16,6 +16,12 @@ st.markdown("""
     background: linear-gradient(115deg, var(--astro), var(--astro2)); margin-bottom: 1rem; }
   .astro-hero h1 { margin: 0; font-size: 2.1rem; }
   .source-card { border-left: 4px solid var(--astro); padding-left: .8rem; }
+  [data-testid="stChatMessageContent"],
+  [data-testid="stChatMessageContent"] p,
+  [data-testid="stChatMessageContent"] li { color: #202124 !important; }
+  [data-testid="stChatMessage"] [data-testid="stCaptionContainer"] {
+    color: #4b5563 !important;
+  }
 </style>
 <div class="astro-hero"><h1>Astro AI</h1>
 <p>Pregunta sobre clases de salsa y bachata y comprueba la evidencia usada.</p></div>
@@ -103,31 +109,30 @@ with chat_tab:
 
     pending_question = st.session_state.get("pending_question")
     if pending_question:
-        with st.chat_message("assistant"):
-            started = time.perf_counter()
-            with st.spinner("Astro está buscando evidencia y preparando la respuesta…"):
-                try:
-                    result = request("POST", "/query", json={
-                        "question": pending_question, "top_k": 3,
-                        "dance": dance or None, "level": level or None,
-                        "role": role or None, "purpose": purpose or None,
-                    })
-                    visible = [
-                        c for c in result["citations"] if c.get("used_in_answer")
-                    ]
-                    assistant_message = {
-                        "role": "assistant",
-                        "content": result["answer"],
-                        "citations": visible,
-                        "provider": result.get("generation_provider"),
-                        "model": result.get("generation_model"),
-                        "mode": result.get("generation_mode"),
-                        "latency": time.perf_counter() - started,
-                    }
-                except RuntimeError as exc:
-                    assistant_message = {
-                        "role": "assistant", "content": str(exc), "error": True,
-                    }
+        started = time.perf_counter()
+        with st.spinner("Astro está buscando evidencia y preparando la respuesta…"):
+            try:
+                result = request("POST", "/query", json={
+                    "question": pending_question, "top_k": 3,
+                    "dance": dance or None, "level": level or None,
+                    "role": role or None, "purpose": purpose or None,
+                })
+                visible = [
+                    c for c in result["citations"] if c.get("used_in_answer")
+                ]
+                assistant_message = {
+                    "role": "assistant",
+                    "content": result["answer"],
+                    "citations": visible,
+                    "provider": result.get("generation_provider"),
+                    "model": result.get("generation_model"),
+                    "mode": result.get("generation_mode"),
+                    "latency": time.perf_counter() - started,
+                }
+            except RuntimeError as exc:
+                assistant_message = {
+                    "role": "assistant", "content": str(exc), "error": True,
+                }
         st.session_state.messages.append(assistant_message)
         del st.session_state.pending_question
         render_message(assistant_message)
