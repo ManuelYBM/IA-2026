@@ -419,31 +419,44 @@ Son comprobaciones iniciales, no una medición exhaustiva de calidad.
 ### Arquitectura
 
 ```mermaid
-flowchart TD
-    U[Alumno de Astro] <--> UI[Streamlit :8501]
-    UI <-->|HTTP JSON| API[FastAPI :8000]
-    subgraph Preparacion del corpus
-        CAT[Catalogo Astro] --> TR[Transcripciones autorizadas]
-        TR --> DOC[Documentos con metadatos]
-        CAT --> DOC
+flowchart TB
+    USER[Usuario] <--> UI[Streamlit<br/>puerto 8501]
+    UI <-->|HTTP JSON| API[FastAPI<br/>puerto 8000]
+
+    subgraph INGESTA[Preparación e ingesta]
+        CAT[Catálogo Astro] --> TRANS[Transcripciones autorizadas]
+        TRANS --> DOCS[Documentos con metadatos]
+        CAT --> DOCS
+        UPLOAD[TXT / Markdown / PDF] --> DOCS
+        DOCS --> CHUNK[Chunking<br/>300 palabras + solape]
+        CHUNK --> EMB_DOC[Google AI<br/>embeddings de documentos]
+        EMB_DOC --> VECTOR[(ChromaDB persistente<br/>70 fragmentos)]
     end
-    DOC -->|Ingesta| API
-    API --> CH[Chunking con overlap]
-    CH --> E[Google AI Embeddings]
-    API -->|Pregunta| E
-    E -->|Vectores de documentos| DB[(ChromaDB persistente)]
-    E -->|Vector de pregunta| DB
-    DB -->|Top-k chunks y scores| API
-    API -->|Pregunta y evidencia| G[Gemini]
-    G -->|Respuesta citada o general| API
-    API -.->|Opcional| V[Validador de secuencias]
-    V -.->|Reglas verificadas| API
+
+    API -->|POST /ingest| DOCS
+    API -->|Pregunta| EMB_QUERY[Google AI<br/>embedding de consulta]
+    EMB_QUERY --> VECTOR
+    VECTOR -->|Top-k, texto, metadatos y score| DECISION{¿La evidencia<br/>cubre la pregunta?}
+
+    DECISION -->|Sí| RAG[Prompt RAG<br/>pregunta + fragmentos numerados]
+    DECISION -->|No| GENERAL[Prompt general<br/>sin atribución al corpus]
+    RAG --> ROUTER[Router de generación]
+    GENERAL --> ROUTER
+
+    ROUTER -->|Principal| GEMINI[Gemini<br/>gemini-3.5-flash-lite]
+    ROUTER -.->|Respaldo opcional| OPENAI[OpenAI Responses API]
+    GEMINI --> VALIDATE[Salida estructurada<br/>y validación de citas]
+    OPENAI --> VALIDATE
+    VALIDATE -->|Modo grounded: citas válidas| API
+    VALIDATE -->|Modo general: sin citas| API
 ```
 
 RAG no reentrena Gemini. El conocimiento permanece en documentos y vectores
 locales; los fragmentos relevantes se incorporan como contexto al consultar.
 Google AI genera embeddings y redacta la respuesta. ChromaDB persiste y busca
-vectores. Streamlit solo consume FastAPI por HTTP.
+vectores. Streamlit solo consume FastAPI por HTTP. La configuración local puede
+fijar `GENERATION_PROVIDER=google`; el router conserva OpenAI únicamente como
+respaldo opcional cuando se usa `auto` y existe una clave con crédito.
 
 ### Configuración e instalación
 
