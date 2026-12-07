@@ -96,67 +96,47 @@ with chat_tab:
                         st.link_button("Abrir fuente", citation["source_url"])
                     st.caption(f"Origen: {citation['source']} · El score coseno no es una probabilidad.")
 
-    chat_history = st.container(height=520, border=False)
-    with chat_history:
-        if not st.session_state.messages:
-            st.info("Escribe una pregunta para comenzar la conversación.")
-        for message in st.session_state.messages:
-            render_message(message)
+    if not st.session_state.messages:
+        st.info("Escribe una pregunta para comenzar la conversación.")
+    for message in st.session_state.messages:
+        render_message(message)
+
+    pending_question = st.session_state.get("pending_question")
+    if pending_question:
+        with st.chat_message("assistant"):
+            started = time.perf_counter()
+            with st.spinner("Astro está buscando evidencia y preparando la respuesta…"):
+                try:
+                    result = request("POST", "/query", json={
+                        "question": pending_question, "top_k": 3,
+                        "dance": dance or None, "level": level or None,
+                        "role": role or None, "purpose": purpose or None,
+                    })
+                    visible = [
+                        c for c in result["citations"] if c.get("used_in_answer")
+                    ]
+                    assistant_message = {
+                        "role": "assistant",
+                        "content": result["answer"],
+                        "citations": visible,
+                        "provider": result.get("generation_provider"),
+                        "model": result.get("generation_model"),
+                        "mode": result.get("generation_mode"),
+                        "latency": time.perf_counter() - started,
+                    }
+                except RuntimeError as exc:
+                    assistant_message = {
+                        "role": "assistant", "content": str(exc), "error": True,
+                    }
+        st.session_state.messages.append(assistant_message)
+        del st.session_state.pending_question
+        st.rerun()
 
     question = st.chat_input("Ejemplo: ¿Cómo practico el paso básico de bachata?")
     if question:
-        user_message = {"role": "user", "content": question}
-        st.session_state.messages.append(user_message)
-        with chat_history:
-            render_message(user_message)
-            with st.chat_message("assistant"):
-                started = time.perf_counter()
-                with st.spinner("Astro está buscando evidencia y preparando la respuesta…"):
-                    try:
-                        result = request("POST", "/query", json={
-                            "question": question, "top_k": 3,
-                            "dance": dance or None, "level": level or None,
-                            "role": role or None, "purpose": purpose or None,
-                        })
-                        visible = [
-                            c for c in result["citations"] if c.get("used_in_answer")
-                        ]
-                        assistant_message = {
-                            "role": "assistant",
-                            "content": result["answer"],
-                            "citations": visible,
-                            "provider": result.get("generation_provider"),
-                            "model": result.get("generation_model"),
-                            "mode": result.get("generation_mode"),
-                            "latency": time.perf_counter() - started,
-                        }
-                        st.session_state.messages.append(assistant_message)
-                        st.markdown(assistant_message["content"])
-                        mode = (
-                            "documentos y citas"
-                            if assistant_message["mode"] == "grounded"
-                            else "respuesta general"
-                        )
-                        st.caption(
-                            f"{mode} · {assistant_message['provider']} · "
-                            f"{assistant_message['model']} · {assistant_message['latency']:.1f} s"
-                        )
-                        for citation in visible:
-                            label = (
-                                f"[{citation['citation_index']}] {citation['title']} · "
-                                f"score {citation['score']:.3f}"
-                            )
-                            with st.expander(label):
-                                st.write(citation["text"])
-                                if citation.get("source_url", "").startswith("http"):
-                                    st.link_button("Abrir fuente", citation["source_url"])
-                    except RuntimeError as exc:
-                        assistant_message = {
-                            "role": "assistant", "content": str(exc), "error": True,
-                        }
-                        st.session_state.messages.append(assistant_message)
-                        st.error(str(exc))
-                        st.caption("No se pudo completar esta respuesta. Puedes intentarlo otra vez.")
+        st.session_state.messages.append({"role": "user", "content": question})
+        st.session_state.pending_question = question
+        st.rerun()
 
 with ingest_tab:
     st.subheader("Corpus preparado de Astro")
