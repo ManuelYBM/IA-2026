@@ -81,7 +81,7 @@ Primero recupera evidencia; solo después permite que el modelo redacte.
 ## Video de demostración
 
 > [!IMPORTANT]
-> **Enlace del video:** `PENDIENTE — pega aquí la URL de YouTube, Drive o la plataforma elegida`.
+> **Video de presentación y demostración:** [Ver Astro AI en funcionamiento](https://youtu.be/2CcUjFO51uM).
 
 En el video se recomienda mostrar:
 
