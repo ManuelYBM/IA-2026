@@ -1,0 +1,31 @@
+{
+  "entorno_validacion": {
+    "ultralytics": "8.4.230",
+    "modelo": "yolov8n.pt",
+    "dataset": "coco128.yaml",
+    "epocas": 3,
+    "dispositivo": "CPU local",
+    "map50_final": 0.685,
+    "map50_95_final": 0.508
+  },
+  "predicciones": {
+    "zidane_original": [
+      {"clase": "person", "confianza": 0.8360},
+      {"clase": "person", "confianza": 0.8190},
+      {"clase": "tie", "confianza": 0.2910}
+    ],
+    "bus_entrenado": [
+      {"clase": "bus", "confianza": 0.8908},
+      {"clase": "person", "confianza": 0.8330},
+      {"clase": "person", "confianza": 0.8209},
+      {"clase": "person", "confianza": 0.7791},
+      {"clase": "person", "confianza": 0.2618}
+    ],
+    "elephant_cli": [
+      {"clase": "elephant", "confianza": 0.9058}
+    ],
+    "elephant_python": [
+      {"clase": "elephant", "confianza": 0.9247}
+    ]
+  }
+}
