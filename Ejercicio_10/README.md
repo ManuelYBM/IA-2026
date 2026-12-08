@@ -13,6 +13,7 @@ La única sustitución en las predicciones es la fuente original por
 - `elephant.jpeg`: imagen nueva, distinta de `zidane.jpg` y `bus.jpg`.
 - `reporte.md`: comparación y respuestas solicitadas.
 - `resultados.json`: detecciones y métricas observadas durante la validación.
+- `capturas/`: predicciones con cajas y gráfica del entrenamiento.
 
 ## Resultado principal
 
@@ -25,6 +26,24 @@ La única sustitución en las predicciones es la fuente original por
 
 Las dos vías detectaron el mismo objeto principal. El ave pequeña que aparece
 sobre el elefante no superó el umbral de detección.
+
+## Evidencias
+
+### Predicciones originales
+
+![Predicción sobre Zidane](capturas/zidane_original.jpg)
+
+![Predicción sobre el autobús después del entrenamiento](capturas/bus_entrenado.jpg)
+
+### Misma imagen nueva en CLI y Python
+
+![Predicción CLI sobre el elefante](capturas/elephant_cli.jpg)
+
+![Predicción Python sobre el elefante](capturas/elephant_python.jpg)
+
+### Entrenamiento de 3 épocas
+
+![Métricas del entrenamiento](capturas/entrenamiento_3_epocas.png)
 
 ## Validación realizada
 
